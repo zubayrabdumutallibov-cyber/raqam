@@ -1,470 +1,322 @@
 /* =========================================================
-   1. BARCHA 16 TA KATEGORIYA VA MAHSULOTLAR BAZASI
-========================================================= */
+   ShifoPlus Online Dorixona - Vanilla JS Funksional Mantiq
+   ========================================================= */
+
+"use strict";
+
+// Internet uzilganda yoki rasm yuklanmay qolganda ishlaydigan zaxira SVG rasm
+function createFallbackArt(accentColor = "#10b981") {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+      <rect width="240" height="180" fill="#f1f5f9"/>
+      <rect x="85" y="45" width="70" height="90" rx="14" fill="${accentColor}" opacity="0.2"/>
+      <rect x="112" y="65" width="16" height="50" rx="4" fill="${accentColor}"/>
+      <rect x="95" y="82" width="50" height="16" rx="4" fill="${accentColor}"/>
+    </svg>
+  `;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+const FALLBACK_IMAGE = createFallbackArt("#10b981");
+
+// Kategoriyalar ro'yxati
 const CATEGORIES = [
-  "Barchasi",
-  "Erkaklar futbolkalari (T-shirts)",
-  "Ko‘ylaklar (Shirts)",
-  "Shimlar (Pants)",
-  "Jinsilar (Jeans)",
-  "Klassik kostyumlar",
-  "Kurtkalar va paltolar",
-  "Hudilar va sviterlar",
-  "Sport kiyimlari",
-  "Oyoq kiyimlari (Shoes)",
-  "Krossovkalar",
-  "Soatlar",
-  "Sumkalar va hamyonlar",
-  "Kamarlar",
-  "Ko‘zoynaklar",
-  "Atirlar va parfyumeriya",
-  "Aksessuarlar"
+  { id: "Dori vositalari", name: "Dori vositalari", icon: "💊" },
+  { id: "Vitaminlar", name: "Vitaminlar", icon: "🍊" },
+  { id: "Antibiotiklar", name: "Antibiotiklar", icon: "🛡️" },
+  { id: "Og‘riq qoldiruvchi vositalar", name: "Og‘riq qoldiruvchi vositalar", icon: "🩹" },
+  { id: "Bolalar uchun mahsulotlar", name: "Bolalar uchun mahsulotlar", icon: "🧸" },
+  { id: "Kosmetika", name: "Kosmetika", icon: "✨" },
+  { id: "Gigiyena vositalari", name: "Gigiyena vositalari", icon: "🧼" },
+  { id: "Tibbiy jihozlar", name: "Tibbiy jihozlar", icon: "🩺" }
 ];
 
+// Dorixona mahsulotlari ma'lumotlar bazasi (haqiqiy fotosuratlar bilan)
 const PRODUCTS = [
-  // 1. Erkaklar futbolkalari (T-shirts)
   {
     id: 1,
-    name: "Aurelius Supima Cotton Qora Futbolka",
-    category: "Erkaklar futbolkalari (T-shirts)",
-    price: 240000,
-    oldPrice: 310000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
+    name: "Paratsetamol 500 mg №20",
+    category: "Og‘riq qoldiruvchi vositalar",
+    price: 12000,
+    oldPrice: 15000,
+    discount: 20,
+    prescriptionRequired: false,
+    popular: true,
     isNew: false,
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-    description: "100% yuqori navli Supima paxtasidan tikilgan, tanaga mukammal o‘tiradigan va rangini yo‘qotmaydigan premium qora futbolka."
+    manufacturer: "O‘zfarm Sanoat",
+    form: "Tabletkalar, 20 dona",
+    description: "Harorat ko‘tarilishi va yengil-o‘rtacha og‘riqlarda qo‘llaniladigan isitma tushiruvchi vosita.",
+    usage: "Kattalar uchun shifokor yoki yo‘riqnomada ko‘rsatilgan dozada suv bilan ichiladi.",
+    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 2,
-    name: "Minimalist Oq Mercerized Polo Futbolka",
-    category: "Erkaklar futbolkalari (T-shirts)",
-    price: 290000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
-    description: "Ipakdek mayin merserizatsiyalangan mato va yoqa qismidagi nozik oltin chiziq bilan bezatilgan zamonaviy polo."
+    name: "Vitamin D3 2000 XB kapsulalar",
+    category: "Vitaminlar",
+    price: 68000,
+    oldPrice: 85000,
+    discount: 20,
+    prescriptionRequired: false,
+    popular: true,
+    isNew: false,
+    manufacturer: "Nordic Health",
+    form: "Yumshoq kapsulalar, 60 dona",
+    description: "Suyak tizimi va immun tizimining normal faoliyatini qo‘llab-quvvatlovchi xolekalsiferol.",
+    usage: "Ovqatlanish vaqtida kuniga 1 kapsuladan qabul qilish tavsiya etiladi.",
+    image: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 2. Ko‘ylaklar (Shirts)
   {
     id: 3,
-    name: "Milano Slim-Fit Oq Klassik Ko‘ylak",
-    category: "Ko‘ylaklar (Shirts)",
-    price: 420000,
-    oldPrice: 520000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
+    name: "Amoksitsillin 500 mg (Retseptli)",
+    category: "Antibiotiklar",
+    price: 34000,
+    oldPrice: null,
+    discount: 0,
+    prescriptionRequired: true,
+    popular: false,
     isNew: false,
-    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
-    description: "Ishbilarmonlik uchrashuvlari va tantanali marosimlar uchun g‘ijimlanmaydigan Misr paxtasidan tikilgan oq ko‘ylak."
+    manufacturer: "EuroPharma",
+    form: "Kapsulalar, 16 dona",
+    description: "Penitsillinlar guruhiga mansub antibakterial preparat. Faqat shifokor retsepti bilan beriladi.",
+    usage: "Dozalash va davolash davomiyligi faqat davolovchi shifokor tomonidan belgilanadi.",
+    image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 4,
-    name: "Zig‘ir (Linen) Qora Yozgi Ko‘ylak",
-    category: "Ko‘ylaklar (Shirts)",
-    price: 390000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
+    name: "Avtomatik elektron tonometr M3",
+    category: "Tibbiy jihozlar",
+    price: 420000,
+    oldPrice: 495000,
+    discount: 15,
+    prescriptionRequired: false,
+    popular: true,
     isNew: true,
-    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
-    description: "Tabiiy nafas oluvchi zig‘ir matosidan tayyorlangan, erkin va zamonaviy uslubdagi qora ko‘ylak."
+    manufacturer: "MedTech Diagnostics",
+    form: "Yelkaga taqiladigan to‘plam",
+    description: "Arterial qon bosimi va pulsni uyda aniq o‘lchash uchun xotira funksiyali qurilma.",
+    usage: "Tinch holatda o‘tirib, manjetni chap qo‘l yuqori qismiga taqing va Start tugmasini bosing.",
+    image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 3. Shimlar (Pants)
   {
     id: 5,
-    name: "Torino Klassik Jun Aralash Shim",
-    category: "Shimlar (Pants)",
-    price: 540000,
-    oldPrice: 650000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80",
-    description: "Italiya uslubidagi aniq bichim, kun davomida qulaylik beruvchi elastik belbog‘li klassik shim."
+    name: "Bolalar uchun Vitamin C siropi",
+    category: "Bolalar uchun mahsulotlar",
+    price: 45000,
+    oldPrice: 54000,
+    discount: 17,
+    prescriptionRequired: false,
+    popular: true,
+    isNew: true,
+    manufacturer: "BabyCare Lab",
+    form: "Sirop, 150 ml",
+    description: "3 yoshdan oshgan bolalar uchun tabiiy na'matak ekstrakti bilan boyitilgan vitaminli sirop.",
+    usage: "O‘lchov qoshig‘i yordamida ovqatdan keyin yoshga mos miqdorda beriladi.",
+    image: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 6,
-    name: "Smart-Casual Qora Chino Shim",
-    category: "Shimlar (Pants)",
-    price: 450000,
+    name: "Ibuprofen 400 mg №20",
+    category: "Og‘riq qoldiruvchi vositalar",
+    price: 22000,
     oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80",
-    description: "Ham ko‘ylak, ham futbolka bilan uyg‘unlashadigan zich va yumshoq paxtali chino shim."
+    discount: 0,
+    prescriptionRequired: false,
+    popular: true,
+    isNew: false,
+    manufacturer: "FarmStandart",
+    form: "Qobiq bilan qoplangan tabletkalar",
+    description: "Bosh, tish, mushak og‘riqlari hamda shamollashdagi isitmani kamaytirishga yordam beradi.",
+    usage: "Ovqatdan so‘ng yetarli miqdorda suv bilan ichiladi.",
+    image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 4. Jinsilar (Jeans)
   {
     id: 7,
-    name: "Selvedge Raw Denim To‘q Ko‘k Jinsi",
-    category: "Jinsilar (Jeans)",
-    price: 580000,
-    oldPrice: 700000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
-    description: "Yapon denim texnologiyasi asosida tayyorlangan, mustahkam chokli va uzoq yillar xizmat qiluvchi jinsi."
+    name: "Namlovchi gialuron yuz kremi SPF 30",
+    category: "Kosmetika",
+    price: 115000,
+    oldPrice: 145000,
+    discount: 21,
+    prescriptionRequired: false,
+    popular: false,
+    isNew: true,
+    manufacturer: "DermaPure",
+    form: "Tuba, 50 ml",
+    description: "Sezuvchan terini chuqur namlovchi va ultrabinafsha nurlardan himoyalovchi dermatokosmetika.",
+    usage: "Ertalab tozalangan yuz va bo‘yin terisiga yupqa qatlamda surtiladi.",
+    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 8,
-    name: "Obsidian Qora Tapered-Fit Jinsi",
-    category: "Jinsilar (Jeans)",
-    price: 520000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=800&q=80",
-    description: "Chuqur qora rangdagi zamonaviy toraytirilgan bichimli kundalik jinsi shim."
+    name: "Antiseptik qo‘l geli 250 ml",
+    category: "Gigiyena vositalari",
+    price: 19000,
+    oldPrice: 24000,
+    discount: 21,
+    prescriptionRequired: false,
+    popular: false,
+    isNew: false,
+    manufacturer: "CleanMed",
+    form: "Dozatorli flakon, 250 ml",
+    description: "Aloe vera ekstrakti bilan qo‘l terisini quritmasdan tozalovchi gigiyenik gel.",
+    usage: "Oz miqdorda qo‘l kaftiga surtib, to‘liq quriguncha ishqalang.",
+    image: "https://images.unsplash.com/photo-1584483766114-2cea6facdf57?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 5. Klassik kostyumlar
   {
     id: 9,
-    name: "Imperial Qora Uchlik (Trio) Kostyum",
-    category: "Klassik kostyumlar",
-    price: 2450000,
-    oldPrice: 3100000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
+    name: "Mezim Forte ferment preparati",
+    category: "Dori vositalari",
+    price: 38000,
+    oldPrice: null,
+    discount: 0,
+    prescriptionRequired: false,
+    popular: true,
     isNew: false,
-    image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80",
-    description: "100% merinos junidan tikilgan pidjak, nimcha va shimdan iborat eksklyuziv erkaklar kostyumi."
+    manufacturer: "Berlin-Chemie",
+    form: "Tabletkalar, 20 dona",
+    description: "Ovqat hazm qilish jarayonini yengillashtiruvchi pankreatin fermentlari majmuasi.",
+    usage: "Ovqatlanish vaqtida chaynamasdan suv bilan ichiladi.",
+    image: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 10,
-    name: "Royal Graphite Ikki Tugmali Kostyum",
-    category: "Klassik kostyumlar",
-    price: 2150000,
+    name: "Azitromitsin 500 mg (Retseptli)",
+    category: "Antibiotiklar",
+    price: 49000,
     oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
-    description: "Zamonaviy biznes yetakchilari uchun yaratilgan, yengil va nafas oluvchi matoli grafit kostyum."
+    discount: 0,
+    prescriptionRequired: true,
+    popular: false,
+    isNew: false,
+    manufacturer: "Sandoz",
+    form: "Tabletkalar, 3 dona",
+    description: "Makrolidlar sinfiga kiruvchi antibakterial vosita. Retseptsiz sotilmaydi.",
+    usage: "Faqat shifokor tayinlovi va retsepti asosida qo‘llaniladi.",
+    image: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 6. Kurtkalar va paltolar
   {
     id: 11,
-    name: "Cashmere Blend Qora Klassik Palto",
-    category: "Kurtkalar va paltolar",
-    price: 1850000,
-    oldPrice: 2300000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
-    description: "Kashmir va tabiiy jun aralashmasidan tikilgan, sovuq mavsumda issiqlik va hashamat beruvchi palto."
+    name: "Kontaktsiz infraqizil termometr",
+    category: "Tibbiy jihozlar",
+    price: 265000,
+    oldPrice: 310000,
+    discount: 15,
+    prescriptionRequired: false,
+    popular: false,
+    isNew: true,
+    manufacturer: "MedTech Diagnostics",
+    form: "Raqamli termometr",
+    description: "Tana haroratini 1 soniya ichida tegmasdan o‘lchaydigan qulay tibbiy asbob.",
+    usage: "Peshonadan 2-3 sm masofada ushlab o‘lchash tugmasini bosing.",
+    image: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 12,
-    name: "Nappa Tabiiy Charm Bomber Kurtka",
-    category: "Kurtkalar va paltolar",
-    price: 1690000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
+    name: "Bolalar pantenol himoya kremi",
+    category: "Bolalar uchun mahsulotlar",
+    price: 36000,
+    oldPrice: 42000,
+    discount: 14,
+    prescriptionRequired: false,
+    popular: false,
     isNew: true,
-    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
-    description: "Yumshoq Nappa buzoq charmiga va oltin rangli metall zamoklarga ega premium kurtka."
+    manufacturer: "BabyCare Lab",
+    form: "Krem, 75 ml",
+    description: "Chaqaloqlar va bolalarning nozik terisini parvarish qilish hamda yumshatish uchun krem.",
+    usage: "Toza va quruq teriga kuniga 1-2 marta yumshoq harakatlar bilan surtiladi.",
+    image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 7. Hudilar va sviterlar
   {
     id: 13,
-    name: "Merino Wool Qora Vodolazka Sviter",
-    category: "Hudilar va sviterlar",
-    price: 490000,
-    oldPrice: 600000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
+    name: "Omega-3 1000 mg + Vitamin E",
+    category: "Vitaminlar",
+    price: 94000,
+    oldPrice: 120000,
+    discount: 22,
+    prescriptionRequired: false,
+    popular: true,
     isNew: false,
-    image: "https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=800&q=80",
-    description: "Kostyum ostidan ham, alohida ham kiyish mumkin bo‘lgan mayin merinos junli sviter."
+    manufacturer: "Nordic Health",
+    form: "Kapsulalar, 60 dona",
+    description: "Yurak-qon tomir tizimi va umumiy quvvatni qo‘llab-quvvatlash uchun tozalangan baliq yog‘i.",
+    usage: "Kattalar uchun kuniga 1-2 kapsuladan ovqat bilan birga.",
+    image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 14,
-    name: "Heavyweight Premium Qora Hudi",
-    category: "Hudilar va sviterlar",
-    price: 460000,
+    name: "Loratadin 10 mg allergiyaga qarshi",
+    category: "Dori vositalari",
+    price: 16000,
     oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
-    description: "480 GSM zichlikdagi paxtadan tikilgan, shaklini yo‘qotmaydigan zamonaviy hudi."
+    discount: 0,
+    prescriptionRequired: false,
+    popular: false,
+    isNew: false,
+    manufacturer: "FarmStandart",
+    form: "Tabletkalar, 10 dona",
+    description: "Mavsumiy allergik tumov va teri qichishishi alomatlarini yengillashtiruvchi vosita.",
+    usage: "Kuniga 1 tabletkadan suv bilan ichiladi.",
+    image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=80"
   },
-
-  // 8. Sport kiyimlari
   {
     id: 15,
-    name: "Aurelius Tech-Fleece Sport To‘plami",
-    category: "Sport kiyimlari",
-    price: 780000,
-    oldPrice: 950000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
-    description: "Mashg‘ulotlar va sayohatlar uchun mo‘ljallangan yengil, elastik va zamonaviy sport kostyumi."
+    name: "Sezuvchan tishlar uchun ftorli pasta",
+    category: "Gigiyena vositalari",
+    price: 29000,
+    oldPrice: 35000,
+    discount: 17,
+    prescriptionRequired: false,
+    popular: false,
+    isNew: true,
+    manufacturer: "DentaCare",
+    form: "Tuba, 100 g",
+    description: "Tish emalini mustahkamlovchi va milklar sezuvchanligini kamaytiruvchi tish pastasi.",
+    usage: "Kuniga 2 marta 2 daqiqa davomida tishlarni tozalash uchun foydalaning.",
+    image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=600&q=80"
   },
   {
     id: 16,
-    name: "Pro-Active Compression Sport Futbolka",
-    category: "Sport kiyimlari",
-    price: 260000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
-    description: "Namlikni tez bug‘latuvchi maxsus texnologik matodan tikilgan sport futbolkasi."
-  },
-
-  // 9. Oyoq kiyimlari (Shoes)
-  {
-    id: 17,
-    name: "Venezia Qo‘lda Tikilgan Charm Oxford",
-    category: "Oyoq kiyimlari (Shoes)",
-    price: 1290000,
-    oldPrice: 1550000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
+    name: "Ingalyator-nebulayzer kompressorli",
+    category: "Tibbiy jihozlar",
+    price: 390000,
+    oldPrice: 460000,
+    discount: 15,
+    prescriptionRequired: false,
+    popular: true,
     isNew: false,
-    image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80",
-    description: "Tabiiy italyan charmidan qo‘l mehnati bilan tayyorlangan klassik qora Oxford tuflisi."
-  },
-  {
-    id: 18,
-    name: "Zamsh (Suede) Qora Loafer Tufli",
-    category: "Oyoq kiyimlari (Shoes)",
-    price: 1120000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80",
-    description: "Yumshoq baxmal zamsh va ortopedik ichki taglikka ega qulay loafer."
-  },
-
-  // 10. Krossovkalar
-  {
-    id: 19,
-    name: "Monarch Minimalist Charm Krossovka",
-    category: "Krossovkalar",
-    price: 890000,
-    oldPrice: 1080000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
-    description: "Klassik shimlar va jinsilar bilan birdek mos tushadigan oq taglikli premium charm krossovka."
-  },
-  {
-    id: 20,
-    name: "Stealth Triple-Black Runner Krossovka",
-    category: "Krossovkalar",
-    price: 940000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-    description: "Yengil amortizatsiya tizimi va zamonaviy aerodinamik dizaynga ega kundalik krossovka."
-  },
-
-  // 11. Soatlar
-  {
-    id: 21,
-    name: "Aurelius Chronos Gold & Black Soati",
-    category: "Soatlar",
-    price: 3200000,
-    oldPrice: 3900000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
-    description: "Sapfir shisha, Shveytsariya mexanizmi va 18K oltin qoplamali korpusga ega hashamatli erkaklar soati."
-  },
-  {
-    id: 22,
-    name: "obsidian Skeleton Mexanik Qo‘l Soati",
-    category: "Soatlar",
-    price: 2750000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80",
-    description: "Ichki mexanizmi ko‘rinib turadigan, suv o‘tkazmaydigan zanglamas po‘lat korpusli soat."
-  },
-
-  // 12. Sumkalar va hamyonlar
-  {
-    id: 23,
-    name: "Executive Tabiiy Charm Portfel Sumka",
-    category: "Sumkalar va hamyonlar",
-    price: 1150000,
-    oldPrice: 1400000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
-    description: "Noutbuk va muhim hujjatlar uchun maxsus bo‘limlarga ega mustahkam charm biznes portfeli."
-  },
-  {
-    id: 24,
-    name: "Saffiano Charm Erkaklar Hamyoni",
-    category: "Sumkalar va hamyonlar",
-    price: 380000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
-    description: "RFID himoyali, tirnalishga chidamli Saffiano charmidan ishlangan ixcham hamyon."
-  },
-
-  // 13. Kamarlar
-  {
-    id: 25,
-    name: "Oltin To‘qali Ikki Tomonlama Charm Kamar",
-    category: "Kamarlar",
-    price: 340000,
-    oldPrice: 420000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80",
-    description: "Ham qora, ham to‘q jigarrang tomondan taqish mumkin bo‘lgan tabiiy charm kamar."
-  },
-  {
-    id: 26,
-    name: "Minimalist Mat Qora Klassik Kamar",
-    category: "Kamarlar",
-    price: 310000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-    description: "Kostyum va klassik shimlar uchun mo‘ljallangan nozik metall to‘qali kamar."
-  },
-
-  // 14. Ko‘zoynaklar
-  {
-    id: 27,
-    name: "Aviator Gold-Frame Quyosh Ko‘zoynagi",
-    category: "Ko‘zoynaklar",
-    price: 620000,
-    oldPrice: 780000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
-    description: "UV400 himoyali polyarizatsiyalangan linza va yengil titan-oltin gardishli ko‘zoynak."
-  },
-  {
-    id: 28,
-    name: "Noir Wayfarer Qora Quyosh Ko‘zoynagi",
-    category: "Ko‘zoynaklar",
-    price: 560000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80",
-    description: "Har qanday yuz tuzilishiga mos tushadigan abadiy klassik qora atsetat ko‘zoynak."
-  },
-
-  // 15. Atirlar va parfyumeriya
-  {
-    id: 29,
-    name: "Aurelius Oud & Amber Eau de Parfum (100ml)",
-    category: "Atirlar va parfyumeriya",
-    price: 980000,
-    oldPrice: 1200000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: true,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
-    description: "Sharqona ud daraxti, iliq ambra va bergamot notalarini birlashtirgan 24 soatgacha turuvchi erkaklar atiri."
-  },
-  {
-    id: 30,
-    name: "Noir Cedarwood & Bergamot Parfyum (100ml)",
-    category: "Atirlar va parfyumeriya",
-    price: 890000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80",
-    description: "Tetiklantiruvchi sitrus va kedr yog‘ochi uyg‘unligidagi kundalik hashamatli parfyum."
-  },
-
-  // 16. Aksessuarlar
-  {
-    id: 31,
-    name: "100% Ipak Qora Galstuk va Cho‘ntak Ro‘molcha",
-    category: "Aksessuarlar",
-    price: 280000,
-    oldPrice: 350000,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: false,
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80",
-    description: "Maxsus sovg‘a qutisida taqdim etiladigan sof ipak galstuk va mos rangdagi cho‘ntak ro‘molchasi."
-  },
-  {
-    id: 32,
-    name: "Oltin Qoplamali Zaponka (Cufflinks) To‘plami",
-    category: "Aksessuarlar",
-    price: 320000,
-    oldPrice: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    isBestSeller: false,
-    isNew: true,
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
-    description: "Klassik ko‘ylak yenglariga o‘zgacha salobat bag‘ishlovchi oltin rangli zaponkalar."
+    manufacturer: "RespiraMed",
+    form: "Kattalar va bolalar niqobi bilan",
+    description: "Nafas yo‘llari ingalyatsiyasi uchun mo‘ljallangan sokin ishlovchi uy nebulayzeri.",
+    usage: "Shifokor tavsiya etgan eritmani rezervuarga quyib, yo‘riqnoma asosida foydalaning.",
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80"
   }
 ];
 
-/* =========================================================
-   2. HOLAT (STATE) VA LOCALSTORAGE BOSHQARUVI
-========================================================= */
-let state = {
-  selectedCategory: "Barchasi",
+// Ilova holati (State)
+const state = {
+  cart: JSON.parse(localStorage.getItem("shifoplus_cart")) || [],
+  wishlist: JSON.parse(localStorage.getItem("shifoplus_wishlist")) || [],
+  orders: JSON.parse(localStorage.getItem("shifoplus_orders")) || [],
+  theme: localStorage.getItem("shifoplus_theme") || "light",
   searchQuery: "",
+  selectedCategory: "all",
   sortBy: "default",
-  promoTab: "all",
-  cart: JSON.parse(localStorage.getItem("aurelius_cart")) || [],
-  wishlist: JSON.parse(localStorage.getItem("aurelius_wishlist")) || []
+  discountOnly: false,
+  visibleCount: 8
 };
 
-function saveCart() {
-  localStorage.setItem("aurelius_cart", JSON.stringify(state.cart));
-  updateBadges();
-}
-
-function saveWishlist() {
-  localStorage.setItem("aurelius_wishlist", JSON.stringify(state.wishlist));
-  updateBadges();
-}
-
+// Narxni chiroyli formatlash
 function formatPrice(amount) {
   return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
 }
 
+// LocalStorage ga saqlash
+function saveState() {
+  localStorage.setItem("shifoplus_cart", JSON.stringify(state.cart));
+  localStorage.setItem("shifoplus_wishlist", JSON.stringify(state.wishlist));
+  localStorage.setItem("shifoplus_orders", JSON.stringify(state.orders));
+}
+
+// Toast bildirishnoma ko'rsatish
 function showToast(message) {
   const container = document.getElementById("toastContainer");
   const toast = document.createElement("div");
@@ -474,54 +326,62 @@ function showToast(message) {
 
   setTimeout(() => {
     toast.style.opacity = "0";
-    toast.style.transform = "translateY(10px)";
-    setTimeout(() => toast.remove(), 300);
+    toast.style.transform = "translateX(-15px)";
+    toast.style.transition = "all 0.25s ease";
+    setTimeout(() => toast.remove(), 260);
   }, 2800);
 }
 
-/* =========================================================
-   3. MAHSULOT KARTOCHKASINI YARATISH VA CHIZISH
-========================================================= */
+// Mahsulot kartochkasi HTML shabloni
 function createProductCardHTML(product) {
   const isWished = state.wishlist.includes(product.id);
-  const discountPercent = product.oldPrice
-    ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
-    : 0;
 
   return `
-    <article class="product-card">
-      <div class="card-image-wrap" onclick="openProductDetail(${product.id})">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
-        <div class="card-badges">
-          ${discountPercent > 0 ? `<span class="tag-badge tag-discount">-${discountPercent}%</span>` : ""}
-          ${product.isNew ? `<span class="tag-badge tag-new">Yangi</span>` : ""}
-          ${product.isBestSeller ? `<span class="tag-badge tag-best">Top sotuv</span>` : ""}
+    <article class="product-card" data-id="${product.id}">
+      <div class="product-image-wrap">
+        <div class="product-badges">
+          ${product.discount > 0 ? `<span class="p-badge p-badge-discount">-${product.discount}%</span>` : ""}
+          ${product.isNew ? `<span class="p-badge p-badge-new">Yangi</span>` : ""}
+          ${product.prescriptionRequired ? `<span class="p-badge p-badge-rx">Retsept bilan</span>` : ""}
         </div>
-        <button class="wishlist-card-btn ${isWished ? "active" : ""}"
-                onclick="event.stopPropagation(); toggleWishlist(${product.id})"
-                title="Sevimlilarga qo‘shish">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+        <button
+          type="button"
+          class="wish-card-btn ${isWished ? "active" : ""}"
+          data-action="toggle-wish"
+          data-id="${product.id}"
+          title="Sevimlilarga qo‘shish"
+          aria-label="Sevimlilarga qo‘shish"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
         </button>
-        <button class="card-quick-view" onclick="event.stopPropagation(); openProductDetail(${product.id})">
-          Batafsil ko‘rish
-        </button>
+
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+        />
       </div>
 
-      <div class="card-body">
-        <span class="card-category">${product.category}</span>
-        <h3 class="card-title" onclick="openProductDetail(${product.id})">${product.name}</h3>
-        <div class="card-sizes">
-          ${product.sizes.map(s => `<span class="size-pill">${s}</span>`).join("")}
+      <div class="product-body">
+        <span class="product-category">${product.category}</span>
+        <h3 class="product-title">${product.name}</h3>
+        <p class="product-desc">${product.description}</p>
+
+        <div class="product-price-box">
+          ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
+          <span class="current-price">${formatPrice(product.price)}</span>
         </div>
-        <div class="card-footer">
-          <div class="price-block">
-            ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
-            <span class="current-price">${formatPrice(product.price)}</span>
-          </div>
-          <button class="add-cart-mini" onclick="addToCart(${product.id}, 'L', 1)">
-            + Savatchaga
+
+        <div class="product-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="add-cart" data-id="${product.id}">
+            Savatchaga qo‘shish
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="view-detail" data-id="${product.id}">
+            Batafsil
           </button>
         </div>
       </div>
@@ -529,252 +389,149 @@ function createProductCardHTML(product) {
   `;
 }
 
+// Kategoriyalarni chizish
 function renderCategories() {
-  const container = document.getElementById("categoryButtons");
-  container.innerHTML = CATEGORIES.map(cat => `
-    <button class="cat-btn ${state.selectedCategory === cat ? "active" : ""}"
-            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">
-      ${cat}
-    </button>
-  `).join("");
-}
+  const grid = document.getElementById("categoriesGrid");
+  const select = document.getElementById("categoryFilterSelect");
 
-function renderBestsellers() {
-  const grid = document.getElementById("bestsellersGrid");
-  const bestList = PRODUCTS.filter(p => p.isBestSeller).slice(0, 4);
-  grid.innerHTML = bestList.map(createProductCardHTML).join("");
-}
+  grid.innerHTML = CATEGORIES.map((cat) => {
+    const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+    const isActive = state.selectedCategory === cat.id;
 
-function renderPromoSection() {
-  const grid = document.getElementById("promoGrid");
-  let list = PRODUCTS.filter(p => p.oldPrice !== null || p.isNew);
+    return `
+      <button type="button" class="category-card ${isActive ? "active" : ""}" data-category="${cat.id}">
+        <div class="cat-icon" style="font-size: 1.45rem;">${cat.icon}</div>
+        <div class="cat-info">
+          <h3>${cat.name}</h3>
+          <span>${count} ta mahsulot</span>
+        </div>
+      </button>
+    `;
+  }).join("");
 
-  if (state.promoTab === "discount") {
-    list = PRODUCTS.filter(p => p.oldPrice !== null);
-  } else if (state.promoTab === "new") {
-    list = PRODUCTS.filter(p => p.isNew);
+  if (select.options.length === 1) {
+    CATEGORIES.forEach((cat) => {
+      const opt = document.createElement("option");
+      opt.value = cat.id;
+      opt.textContent = cat.name;
+      select.appendChild(opt);
+    });
   }
-
-  grid.innerHTML = list.slice(0, 8).map(createProductCardHTML).join("");
 }
 
-function renderCatalog() {
-  const grid = document.getElementById("catalogGrid");
-  const emptyState = document.getElementById("emptyState");
-  const resultsCount = document.getElementById("resultsCount");
+// Bosh sahifadagi maxsus bo'limlar (Mashhur, Chegirma, Yangi)
+function renderFeaturedSections() {
+  const popularGrid = document.getElementById("popularProductsGrid");
+  const discountGrid = document.getElementById("discountProductsGrid");
+  const newGrid = document.getElementById("newProductsGrid");
 
-  let filtered = [...PRODUCTS];
+  popularGrid.innerHTML = PRODUCTS.filter((p) => p.popular)
+    .slice(0, 4)
+    .map(createProductCardHTML)
+    .join("");
 
-  // Kategoriya bo'yicha filtrlash
-  if (state.selectedCategory !== "Barchasi") {
-    filtered = filtered.filter(p => p.category === state.selectedCategory);
-  }
+  discountGrid.innerHTML = PRODUCTS.filter((p) => p.discount > 0)
+    .slice(0, 4)
+    .map(createProductCardHTML)
+    .join("");
 
-  // Qidiruv bo'yicha filtrlash
+  newGrid.innerHTML = PRODUCTS.filter((p) => p.isNew)
+    .slice(0, 4)
+    .map(createProductCardHTML)
+    .join("");
+}
+
+// Katalog filtrlash va saralash
+function getFilteredProducts() {
+  let list = [...PRODUCTS];
+
   if (state.searchQuery.trim() !== "") {
     const q = state.searchQuery.toLowerCase().trim();
-    filtered = filtered.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q)
+    list = list.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
     );
   }
 
-  // Narx yoki nom bo'yicha saralash
-  if (state.sortBy === "price-asc") {
-    filtered.sort((a, b) => a.price - b.price);
-  } else if (state.sortBy === "price-desc") {
-    filtered.sort((a, b) => b.price - a.price);
-  } else if (state.sortBy === "name-asc") {
-    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  if (state.selectedCategory !== "all") {
+    list = list.filter((p) => p.category === state.selectedCategory);
   }
 
-  resultsCount.textContent = `Jami: ${filtered.length} ta mahsulot`;
+  if (state.discountOnly) {
+    list = list.filter((p) => p.discount > 0);
+  }
+
+  switch (state.sortBy) {
+    case "price-asc":
+      list.sort((a, b) => a.price - b.price);
+      break;
+    case "price-desc":
+      list.sort((a, b) => b.price - a.price);
+      break;
+    case "discount":
+      list.sort((a, b) => b.discount - a.discount);
+      break;
+    case "name-asc":
+      list.sort((a, b) => a.name.localeCompare(b.name, "uz"));
+      break;
+    default:
+      break;
+  }
+
+  return list;
+}
+
+// Katalog mahsulotlarini chizish
+function renderCatalog() {
+  const catalogGrid = document.getElementById("catalogGrid");
+  const emptyState = document.getElementById("emptyState");
+  const loadMoreWrap = document.getElementById("loadMoreWrap");
+  const counter = document.getElementById("resultsCounter");
+
+  const filtered = getFilteredProducts();
+  counter.textContent = `Topildi: ${filtered.length} ta mahsulot`;
 
   if (filtered.length === 0) {
-    grid.innerHTML = "";
+    catalogGrid.innerHTML = "";
     emptyState.classList.remove("hidden");
+    loadMoreWrap.classList.add("hidden");
+    return;
+  }
+
+  emptyState.classList.add("hidden");
+  const visibleItems = filtered.slice(0, state.visibleCount);
+  catalogGrid.innerHTML = visibleItems.map(createProductCardHTML).join("");
+
+  if (filtered.length > state.visibleCount) {
+    loadMoreWrap.classList.remove("hidden");
   } else {
-    emptyState.classList.add("hidden");
-    grid.innerHTML = filtered.map(createProductCardHTML).join("");
+    loadMoreWrap.classList.add("hidden");
   }
 }
 
-function renderAllSections() {
-  renderBestsellers();
-  renderPromoSection();
-  renderCatalog();
-}
+// Savatcha UI yangilash
+function updateCartUI() {
+  const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalPrice = state.cart.reduce((sum, item) => {
+    const prod = PRODUCTS.find((p) => p.id === item.id);
+    return prod ? sum + prod.price * item.qty : sum;
+  }, 0);
 
-/* =========================================================
-   4. FILTRLASH, QIDIRUV VA BATAFSIL SAHIFA (MODAL)
-========================================================= */
-function selectCategory(category) {
-  state.selectedCategory = category;
-  renderCategories();
-  renderCatalog();
-}
+  document.getElementById("cartCount").textContent = totalQty;
+  document.getElementById("drawerCartCount").textContent = `(${totalQty})`;
+  document.getElementById("cartTotalItems").textContent = `${totalQty} dona`;
+  document.getElementById("cartTotalPrice").textContent = formatPrice(totalPrice);
 
-let selectedDetailSize = "L";
-
-function openProductDetail(productId) {
-  const product = PRODUCTS.find(p => p.id === productId);
-  if (!product) return;
-
-  selectedDetailSize = "L";
-  const isWished = state.wishlist.includes(product.id);
-  const content = document.getElementById("productDetailContent");
-
-  content.innerHTML = `
-    <div class="detail-img-box">
-      <img src="${product.image}" alt="${product.name}">
-    </div>
-    <div class="detail-info">
-      <span class="section-tag">${product.category}</span>
-      <h2>${product.name}</h2>
-      <div class="detail-prices">
-        <span class="detail-current-price">${formatPrice(product.price)}</span>
-        ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
-      </div>
-      <p class="detail-desc">${product.description}</p>
-
-      <div class="size-selector-box">
-        <label>O‘lchamni tanlang:</label>
-        <div class="size-buttons" id="detailSizeButtons">
-          ${product.sizes.map(size => `
-            <button type="button"
-                    class="size-choice-btn ${size === selectedDetailSize ? "selected" : ""}"
-                    onclick="chooseDetailSize('${size}', this)">
-              ${size}
-            </button>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="detail-actions">
-        <button class="btn btn-gold" style="flex:1" onclick="addSelectedProductToCart(${product.id})">
-          Savatchaga qo‘shish
-        </button>
-        <button class="btn btn-outline" onclick="toggleWishlist(${product.id}); openProductDetail(${product.id})">
-          ${isWished ? "♥ Sevimlilarda" : "♡ Sevimlilarga"}
-        </button>
-      </div>
-    </div>
-  `;
-
-  document.getElementById("productModalBackdrop").classList.add("open");
-}
-
-function chooseDetailSize(size, btnElement) {
-  selectedDetailSize = size;
-  document.querySelectorAll("#detailSizeButtons .size-choice-btn").forEach(btn => {
-    btn.classList.remove("selected");
-  });
-  btnElement.classList.add("selected");
-}
-
-function addSelectedProductToCart(productId) {
-  addToCart(productId, selectedDetailSize, 1);
-  document.getElementById("productModalBackdrop").classList.remove("open");
-}
-
-/* =========================================================
-   5. SAVATCHA (CART) VA SEVIMLILAR (WISHLIST) FUNKSIYALARI
-========================================================= */
-function addToCart(productId, size = "L", quantity = 1) {
-  const product = PRODUCTS.find(p => p.id === productId);
-  if (!product) return;
-
-  const existingIndex = state.cart.findIndex(
-    item => item.productId === productId && item.size === size
-  );
-
-  if (existingIndex > -1) {
-    state.cart[existingIndex].quantity += quantity;
-  } else {
-    state.cart.push({
-      productId,
-      size,
-      quantity
-    });
-  }
-
-  saveCart();
-  renderCartDrawer();
-  showToast(`"${product.name}" (${size}) savatchaga qo‘shildi!`);
-}
-
-function updateCartQty(index, delta) {
-  if (!state.cart[index]) return;
-  state.cart[index].quantity += delta;
-
-  if (state.cart[index].quantity <= 0) {
-    state.cart.splice(index, 1);
-  }
-
-  saveCart();
-  renderCartDrawer();
-}
-
-function removeCartItem(index) {
-  state.cart.splice(index, 1);
-  saveCart();
-  renderCartDrawer();
-  showToast("Mahsulot savatchadan o‘chirildi.");
-}
-
-function toggleWishlist(productId) {
-  const idx = state.wishlist.indexOf(productId);
-  const product = PRODUCTS.find(p => p.id === productId);
-
-  if (idx > -1) {
-    state.wishlist.splice(idx, 1);
-    showToast(`"${product.name}" sevimlilardan olib tashlandi.`);
-  } else {
-    state.wishlist.push(productId);
-    showToast(`"${product.name}" sevimlilarga saqlandi!`);
-  }
-
-  saveWishlist();
-  renderAllSections();
-  renderWishlistDrawer();
-}
-
-function updateBadges() {
-  const totalCartItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-  document.getElementById("cartBadge").textContent = totalCartItems;
-  document.getElementById("drawerCartCount").textContent = totalCartItems;
-
-  document.getElementById("wishlistBadge").textContent = state.wishlist.length;
-  document.getElementById("drawerWishlistCount").textContent = state.wishlist.length;
-}
-
-function calculateCartTotals() {
-  let subtotal = 0;
-  state.cart.forEach(item => {
-    const product = PRODUCTS.find(p => p.id === item.productId);
-    if (product) {
-      subtotal += product.price * item.quantity;
-    }
-  });
-  const shipping = subtotal > 0 && subtotal < 500000 ? 35000 : 0;
-  return {
-    subtotal,
-    shipping,
-    total: subtotal + shipping
-  };
-}
-
-function renderCartDrawer() {
   const container = document.getElementById("cartItemsContainer");
   const footer = document.getElementById("cartFooter");
 
   if (state.cart.length === 0) {
     container.innerHTML = `
-      <div class="empty-state" style="padding: 40px 15px;">
-        <div class="empty-icon">🛍️</div>
+      <div class="empty-state">
         <h4>Savatchangiz bo‘sh</h4>
-        <p>Yoqtirgan kiyimlaringizni tanlab savatchaga qo‘shing.</p>
+        <p>Kerakli dori vositalari yoki vitaminlarni katalogdan tanlang.</p>
       </div>
     `;
     footer.classList.add("hidden");
@@ -782,243 +539,475 @@ function renderCartDrawer() {
   }
 
   footer.classList.remove("hidden");
+  container.innerHTML = state.cart
+    .map((item) => {
+      const product = PRODUCTS.find((p) => p.id === item.id);
+      if (!product) return "";
 
-  container.innerHTML = state.cart.map((item, idx) => {
-    const product = PRODUCTS.find(p => p.id === item.productId);
-    if (!product) return "";
-    return `
-      <div class="drawer-item">
-        <img src="${product.image}" alt="${product.name}">
-        <div class="drawer-item-info">
-          <div class="drawer-item-title">${product.name}</div>
-          <div class="drawer-item-meta">O‘lcham: <strong>${item.size}</strong></div>
-          <div class="drawer-item-price">${formatPrice(product.price * item.quantity)}</div>
-          <div class="qty-controls">
-            <div class="qty-box">
-              <button class="qty-btn" onclick="updateCartQty(${idx}, -1)">-</button>
-              <span class="qty-val">${item.quantity}</span>
-              <button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+      return `
+        <div class="cart-item">
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+          />
+          <div class="cart-item-info">
+            <div class="cart-item-title">${product.name}</div>
+            <div class="cart-item-price">${formatPrice(product.price * item.qty)}</div>
+            <div class="cart-item-controls">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" data-cart-action="dec" data-id="${product.id}">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button type="button" class="qty-btn" data-cart-action="inc" data-id="${product.id}">+</button>
+              </div>
+              <button type="button" class="remove-item-btn" data-cart-action="remove" data-id="${product.id}">O‘chirish</button>
             </div>
-            <button class="remove-btn" onclick="removeCartItem(${idx})">O‘chirish</button>
           </div>
         </div>
-      </div>
-    `;
-  }).join("");
-
-  const totals = calculateCartTotals();
-  document.getElementById("shippingCostText").textContent =
-    totals.shipping === 0 ? "Bepul" : formatPrice(totals.shipping);
-  document.getElementById("cartTotalAmount").textContent = formatPrice(totals.total);
+      `;
+    })
+    .join("");
 }
 
-function renderWishlistDrawer() {
+// Sevimlilar UI yangilash
+function updateWishlistUI() {
+  document.getElementById("wishlistCount").textContent = state.wishlist.length;
   const container = document.getElementById("wishlistItemsContainer");
 
   if (state.wishlist.length === 0) {
     container.innerHTML = `
-      <div class="empty-state" style="padding: 40px 15px;">
-        <div class="empty-icon">♡</div>
+      <div class="empty-state">
         <h4>Sevimlilar ro‘yxati bo‘sh</h4>
-        <p>Mahsulot kartochkasidagi yurakcha belgisini bosib saqlang.</p>
+        <p>Mahsulot kartochkasidagi yurakcha belgisini bosib saqlab qo‘ying.</p>
       </div>
     `;
     return;
   }
 
-  container.innerHTML = state.wishlist.map(id => {
-    const product = PRODUCTS.find(p => p.id === id);
-    if (!product) return "";
-    return `
-      <div class="drawer-item">
-        <img src="${product.image}" alt="${product.name}">
-        <div class="drawer-item-info">
-          <div class="drawer-item-title">${product.name}</div>
-          <div class="drawer-item-meta">${product.category}</div>
-          <div class="drawer-item-price">${formatPrice(product.price)}</div>
-          <div class="qty-controls">
-            <button class="add-cart-mini" onclick="addToCart(${product.id}, 'L', 1)">+ Savatchaga</button>
-            <button class="remove-btn" onclick="toggleWishlist(${product.id})">O‘chirish</button>
+  container.innerHTML = state.wishlist
+    .map((id) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return "";
+
+      return `
+        <div class="cart-item">
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+          />
+          <div class="cart-item-info">
+            <div class="cart-item-title">${product.name}</div>
+            <div class="cart-item-price">${formatPrice(product.price)}</div>
+            <div class="cart-item-controls">
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-cart" data-id="${product.id}">Savatchaga</button>
+              <button type="button" class="remove-item-btn" data-action="toggle-wish" data-id="${product.id}">O‘chirish</button>
+            </div>
           </div>
         </div>
-      </div>
-    `;
-  }).join("");
+      `;
+    })
+    .join("");
 }
 
-/* =========================================================
-   6. BUYURTMA BERISH (CHECKOUT) TIZIMI
-========================================================= */
+// Savatchaga qo'shish
+function addToCart(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  const existing = state.cart.find((item) => item.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.cart.push({ id: productId, qty: 1 });
+  }
+
+  saveState();
+  updateCartUI();
+  showToast(`"${product.name}" savatchaga qo‘shildi`);
+}
+
+// Sevimlilarni o'zgartirish
+function toggleWishlist(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  const index = state.wishlist.indexOf(productId);
+  if (index > -1) {
+    state.wishlist.splice(index, 1);
+    showToast(`"${product.name}" sevimlilardan olib tashlandi`);
+  } else {
+    state.wishlist.push(productId);
+    showToast(`"${product.name}" sevimlilarga qo‘shildi`);
+  }
+
+  saveState();
+  updateWishlistUI();
+  renderFeaturedSections();
+  renderCatalog();
+}
+
+// Batafsil ko'rish modalini ochish
+function openProductDetailModal(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  const content = document.getElementById("productModalContent");
+  content.innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-img-box">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+        />
+      </div>
+      <div>
+        <div class="detail-meta">
+          <span class="section-tag">${product.category}</span>
+          ${product.discount > 0 ? `<span class="p-badge p-badge-discount">-${product.discount}% chegirma</span>` : ""}
+          ${product.prescriptionRequired ? `<span class="p-badge p-badge-rx">Faqat shifokor retsepti bilan</span>` : `<span class="p-badge p-badge-new">Retseptsiz beriladi</span>`}
+        </div>
+
+        <h2 style="margin-bottom: 10px;">${product.name}</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 12px;">${product.description}</p>
+
+        <div class="detail-specs">
+          <p><strong>Ishlab chiqaruvchi:</strong> ${product.manufacturer}</p>
+          <p><strong>Chiqarilish shakli:</strong> ${product.form}</p>
+          <p><strong>Qo‘llash bo‘yicha umumiy ma'lumot:</strong> ${product.usage}</p>
+        </div>
+
+        <div class="detail-warning">
+          <strong>Tibbiy ogohlantirish:</strong> Ushbu ma'lumot shifokor maslahati o‘rnini bosmaydi. Ishlatishdan oldin rasmiy yo‘riqnoma bilan tanishing.
+        </div>
+
+        <div class="product-price-box">
+          ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
+          <span class="current-price" style="font-size: 1.45rem;">${formatPrice(product.price)}</span>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" data-action="add-cart" data-id="${product.id}">
+            Savatchaga qo‘shish
+          </button>
+          <button type="button" class="btn btn-ghost" data-action="toggle-wish" data-id="${product.id}">
+            ${state.wishlist.includes(product.id) ? "Sevimlilardan olish" : "Sevimlilarga saqlash"}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  openModal("productModal");
+}
+
+// Drawer va Modal boshqaruvi
+function openDrawer(id) {
+  document.getElementById(id).classList.add("open");
+  document.getElementById(id).setAttribute("aria-hidden", "false");
+}
+
+function closeDrawer(id) {
+  document.getElementById(id).classList.remove("open");
+  document.getElementById(id).setAttribute("aria-hidden", "true");
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add("open");
+  document.getElementById(id).setAttribute("aria-hidden", "false");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  document.getElementById(id).setAttribute("aria-hidden", "true");
+}
+
+// Checkout oynasini tayyorlash
 function openCheckoutModal() {
   if (state.cart.length === 0) {
-    showToast("Buyurtma berish uchun avval savatchaga mahsulot qo‘shing.");
+    showToast("Buyurtma berish uchun avval savatchaga mahsulot qo‘shing");
     return;
   }
 
-  document.getElementById("cartBackdrop").classList.remove("open");
-  document.getElementById("checkoutContainer").classList.remove("hidden");
-  document.getElementById("orderSuccessView").classList.add("hidden");
+  closeDrawer("cartDrawer");
 
-  const list = document.getElementById("checkoutItemsList");
-  list.innerHTML = state.cart.map(item => {
-    const p = PRODUCTS.find(prod => prod.id === item.productId);
-    return `
-      <div class="checkout-mini-item">
-        <span>${p.name} (${item.size}) × ${item.quantity}</span>
-        <strong>${formatPrice(p.price * item.quantity)}</strong>
-      </div>
-    `;
-  }).join("");
+  const listEl = document.getElementById("checkoutItemsList");
+  const totalEl = document.getElementById("checkoutTotalAmount");
+  const rxWarning = document.getElementById("prescriptionWarningBox");
 
-  const totals = calculateCartTotals();
-  document.getElementById("checkoutSubtotal").textContent = formatPrice(totals.subtotal);
-  document.getElementById("checkoutShipping").textContent =
-    totals.shipping === 0 ? "Bepul" : formatPrice(totals.shipping);
-  document.getElementById("checkoutGrandTotal").textContent = formatPrice(totals.total);
+  let total = 0;
+  let hasRx = false;
 
-  document.getElementById("checkoutModalBackdrop").classList.add("open");
+  listEl.innerHTML = state.cart
+    .map((item) => {
+      const product = PRODUCTS.find((p) => p.id === item.id);
+      if (!product) return "";
+      if (product.prescriptionRequired) hasRx = true;
+
+      const sub = product.price * item.qty;
+      total += sub;
+
+      return `
+        <div class="checkout-item-row">
+          <span>${product.name} × ${item.qty}</span>
+          <strong>${formatPrice(sub)}</strong>
+        </div>
+      `;
+    })
+    .join("");
+
+  totalEl.textContent = formatPrice(total);
+
+  if (hasRx) {
+    rxWarning.classList.remove("hidden");
+  } else {
+    rxWarning.classList.add("hidden");
+  }
+
+  openModal("checkoutModal");
 }
 
-/* =========================================================
-   7. HODISALARNI (EVENT LISTENERS) ULASH
-========================================================= */
-document.addEventListener("DOMContentLoaded", () => {
+// Tema (Dark / Light mode)
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark-mode", isDark);
+  document.getElementById("moonIcon").classList.toggle("hidden", isDark);
+  document.getElementById("sunIcon").classList.toggle("hidden", !isDark);
+  localStorage.setItem("shifoplus_theme", theme);
+}
+
+// Filtrlarni sinxronlashtirish
+function syncFilterInputs() {
+  document.getElementById("globalSearchInput").value = state.searchQuery;
+  document.getElementById("catalogSearchInput").value = state.searchQuery;
+  document.getElementById("categoryFilterSelect").value = state.selectedCategory;
+  document.getElementById("sortSelect").value = state.sortBy;
+  document.getElementById("discountOnlyCheckbox").checked = state.discountOnly;
+
+  const clearBtn = document.getElementById("clearSearchBtn");
+  clearBtn.classList.toggle("hidden", state.searchQuery.trim() === "");
+
   renderCategories();
-  renderAllSections();
-  updateBadges();
-  renderCartDrawer();
-  renderWishlistDrawer();
+  renderCatalog();
+}
 
-  // Qidiruv (Search)
-  const searchInput = document.getElementById("searchInput");
-  const searchClearBtn = document.getElementById("searchClearBtn");
-
-  searchInput.addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
-    searchClearBtn.classList.toggle("visible", state.searchQuery.length > 0);
-    renderCatalog();
+// Barcha hodisalarni ulash
+function initEvents() {
+  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    applyTheme(state.theme);
   });
 
-  searchClearBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    state.searchQuery = "";
-    searchClearBtn.classList.remove("visible");
-    renderCatalog();
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mainNav = document.getElementById("mainNav");
+  mobileMenuBtn.addEventListener("click", () => {
+    mainNav.classList.toggle("open");
   });
 
-  // Narx bo'yicha saralash
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => mainNav.classList.remove("open"));
+  });
+
+  document.getElementById("openCartBtn").addEventListener("click", () => openDrawer("cartDrawer"));
+  document.getElementById("openWishlistBtn").addEventListener("click", () => openDrawer("wishlistDrawer"));
+
+  document.querySelectorAll("[data-close-drawer]").forEach((el) => {
+    el.addEventListener("click", () => closeDrawer(el.getAttribute("data-close-drawer")));
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", () => closeModal(el.getAttribute("data-close-modal")));
+  });
+
+  const handleSearch = (val) => {
+    state.searchQuery = val;
+    state.visibleCount = 8;
+    syncFilterInputs();
+  };
+
+  document.getElementById("globalSearchInput").addEventListener("input", (e) => {
+    handleSearch(e.target.value);
+  });
+
+  document.getElementById("catalogSearchInput").addEventListener("input", (e) => {
+    handleSearch(e.target.value);
+  });
+
+  document.getElementById("clearSearchBtn").addEventListener("click", () => {
+    handleSearch("");
+  });
+
+  document.getElementById("categoriesGrid").addEventListener("click", (e) => {
+    const card = e.target.closest(".category-card");
+    if (!card) return;
+
+    const cat = card.getAttribute("data-category");
+    state.selectedCategory = state.selectedCategory === cat ? "all" : cat;
+    state.visibleCount = 8;
+    syncFilterInputs();
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.querySelectorAll("[data-footer-cat]").forEach((link) => {
+    link.addEventListener("click", () => {
+      state.selectedCategory = link.getAttribute("data-footer-cat");
+      state.visibleCount = 8;
+      syncFilterInputs();
+    });
+  });
+
+  document.getElementById("categoryFilterSelect").addEventListener("change", (e) => {
+    state.selectedCategory = e.target.value;
+    state.visibleCount = 8;
+    syncFilterInputs();
+  });
+
   document.getElementById("sortSelect").addEventListener("change", (e) => {
     state.sortBy = e.target.value;
     renderCatalog();
   });
 
-  // Chegirmalar va yangiliklar tablari
-  document.querySelectorAll(".promo-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".promo-tab").forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      state.promoTab = tab.dataset.promo;
-      renderPromoSection();
-    });
-  });
-
-  // Filtrlarni tozalash
-  document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-    state.selectedCategory = "Barchasi";
-    state.searchQuery = "";
-    state.sortBy = "default";
-    searchInput.value = "";
-    searchClearBtn.classList.remove("visible");
-    document.getElementById("sortSelect").value = "default";
-    renderCategories();
+  document.getElementById("discountOnlyCheckbox").addEventListener("change", (e) => {
+    state.discountOnly = e.target.checked;
+    state.visibleCount = 8;
     renderCatalog();
   });
 
-  // Footer kategoriya havolalari
-  document.querySelectorAll("[data-cat-jump]").forEach(link => {
-    link.addEventListener("click", () => {
-      selectCategory(link.dataset.catJump);
-    });
+  const activateDiscountFilter = () => {
+    state.discountOnly = true;
+    state.selectedCategory = "all";
+    state.visibleCount = 8;
+    syncFilterInputs();
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  };
+
+  document.getElementById("heroDiscountBtn").addEventListener("click", activateDiscountFilter);
+  document.getElementById("filterSaleOnlyBtn").addEventListener("click", activateDiscountFilter);
+
+  const resetAllFilters = () => {
+    state.searchQuery = "";
+    state.selectedCategory = "all";
+    state.sortBy = "default";
+    state.discountOnly = false;
+    state.visibleCount = 8;
+    syncFilterInputs();
+  };
+
+  document.getElementById("resetCategoryBtn").addEventListener("click", resetAllFilters);
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+  document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+  document.getElementById("loadMoreBtn").addEventListener("click", () => {
+    state.visibleCount += 4;
+    renderCatalog();
   });
 
-  // Mobil menyu
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const navLinks = document.getElementById("navLinks");
-  mobileMenuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-  });
+  document.body.addEventListener("click", (e) => {
+    const actionBtn = e.target.closest("[data-action]");
+    if (actionBtn) {
+      const action = actionBtn.getAttribute("data-action");
+      const id = Number(actionBtn.getAttribute("data-id"));
 
-  // Drawer va Modallarni ochish / yopish
-  document.getElementById("openCartBtn").addEventListener("click", () => {
-    renderCartDrawer();
-    document.getElementById("cartBackdrop").classList.add("open");
-  });
+      if (action === "add-cart") addToCart(id);
+      if (action === "toggle-wish") toggleWishlist(id);
+      if (action === "view-detail") openProductDetailModal(id);
+      return;
+    }
 
-  document.getElementById("closeCartBtn").addEventListener("click", () => {
-    document.getElementById("cartBackdrop").classList.remove("open");
-  });
+    const cartBtn = e.target.closest("[data-cart-action]");
+    if (cartBtn) {
+      const action = cartBtn.getAttribute("data-cart-action");
+      const id = Number(cartBtn.getAttribute("data-id"));
+      const itemIndex = state.cart.findIndex((i) => i.id === id);
 
-  document.getElementById("openWishlistBtn").addEventListener("click", () => {
-    renderWishlistDrawer();
-    document.getElementById("wishlistBackdrop").classList.add("open");
-  });
-
-  document.getElementById("closeWishlistBtn").addEventListener("click", () => {
-    document.getElementById("wishlistBackdrop").classList.remove("open");
-  });
-
-  document.getElementById("closeProductModal").addEventListener("click", () => {
-    document.getElementById("productModalBackdrop").classList.remove("open");
+      if (itemIndex > -1) {
+        if (action === "inc") {
+          state.cart[itemIndex].qty += 1;
+        } else if (action === "dec") {
+          if (state.cart[itemIndex].qty > 1) {
+            state.cart[itemIndex].qty -= 1;
+          } else {
+            state.cart.splice(itemIndex, 1);
+          }
+        } else if (action === "remove") {
+          state.cart.splice(itemIndex, 1);
+        }
+        saveState();
+        updateCartUI();
+      }
+    }
   });
 
   document.getElementById("proceedCheckoutBtn").addEventListener("click", openCheckoutModal);
 
-  document.getElementById("closeCheckoutModal").addEventListener("click", () => {
-    document.getElementById("checkoutModalBackdrop").classList.remove("open");
-  });
-
-  // Backdrop bosilganda yopish
-  ["productModalBackdrop", "cartBackdrop", "wishlistBackdrop", "checkoutModalBackdrop"].forEach(id => {
-    const el = document.getElementById(id);
-    el.addEventListener("click", (e) => {
-      if (e.target === el) {
-        el.classList.remove("open");
-      }
-    });
-  });
-
-  // Buyurtma formasini yuborish
   document.getElementById("checkoutForm").addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const city = document.getElementById("custCity").value;
-    const address = document.getElementById("custAddress").value.trim();
-    const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
-    const totals = calculateCartTotals();
-    const orderNumber = "AUR-" + Math.floor(100000 + Math.random() * 900000);
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const note = document.getElementById("orderNote").value.trim();
 
-    document.getElementById("orderSuccessDetails").innerHTML = `
-      Hurmatli <strong>${name}</strong>, sizning <strong>#${orderNumber}</strong> raqamli buyurtmangiz muvaffaqiyatli rasmiylashtirildi.<br><br>
-      <strong>Manzil:</strong> ${city}, ${address}<br>
-      <strong>Telefon:</strong> ${phone}<br>
-      <strong>To‘lov turi:</strong> ${payment}<br>
-      <strong>Jami summa:</strong> <span class="gold-text">${formatPrice(totals.total)}</span><br><br>
-      Operatorlarimiz tez orada siz bilan bog‘lanishadi.
+    if (!name || !phone || !address) {
+      showToast("Iltimos, barcha majburiy maydonlarni to‘ldiring");
+      return;
+    }
+
+    const totalAmount = state.cart.reduce((sum, item) => {
+      const prod = PRODUCTS.find((p) => p.id === item.id);
+      return prod ? sum + prod.price * item.qty : sum;
+    }, 0);
+
+    const newOrder = {
+      orderId: "DEMO-" + Math.floor(100000 + Math.random() * 900000),
+      customer: { name, phone, address, note },
+      items: [...state.cart],
+      totalAmount,
+      createdAt: new Date().toLocaleString("uz-UZ"),
+      mode: "demo"
+    };
+
+    state.orders.unshift(newOrder);
+    state.cart = [];
+    saveState();
+    updateCartUI();
+
+    e.target.reset();
+    closeModal("checkoutModal");
+
+    document.getElementById("successOrderDetails").innerHTML = `
+      Hurmatli <strong>${name}</strong>, sizning <strong>#${newOrder.orderId}</strong> raqamli demo buyurtmangiz qabul qilindi.<br>
+      Umumiy summa: <strong>${formatPrice(totalAmount)}</strong>.<br>
+      Manzil: ${address}
     `;
 
-    // Savatchani tozalash
-    state.cart = [];
-    saveCart();
-    renderCartDrawer();
-    e.target.reset();
-
-    document.getElementById("checkoutContainer").classList.add("hidden");
-    document.getElementById("orderSuccessView").classList.remove("hidden");
+    openModal("successModal");
   });
 
-  document.getElementById("continueShoppingBtn").addEventListener("click", () => {
-    document.getElementById("checkoutModalBackdrop").classList.remove("open");
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", () => {
+    scrollTopBtn.classList.toggle("visible", window.scrollY > 380);
   });
+
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// Sahifa ishga tushishi
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(state.theme);
+  renderCategories();
+  renderFeaturedSections();
+  renderCatalog();
+  updateCartUI();
+  updateWishlistUI();
+  initEvents();
+
+  setTimeout(() => {
+    const loader = document.getElementById("loader");
+    loader.classList.add("fade-out");
+    loader.setAttribute("aria-hidden", "true");
+  }, 450);
 });
