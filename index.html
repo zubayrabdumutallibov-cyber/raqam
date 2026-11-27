@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO NUMBER AUCTION — Elektron Avtomobil Raqamlari Auksioni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       AUTO NUMBER AUCTION — LUXURY NAVY & GOLD DESIGN SYSTEM
+       Primary: #101827 | Gold Accent: #D6A84F | Surface: #FFFFFF | BG: #F3F5F8
+       ========================================================================= */
+    :root {
+      --navy: #101827;
+      --navy-2: #19243A;
+      --navy-3: #243350;
+      --gold: #D6A84F;
+      --gold-bright: #E5BE6D;
+      --gold-dark: #B58932;
+      --gold-soft: rgba(214, 168, 79, 0.14);
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --text: #101827;
+      --muted: #5A677D;
+      --border: #E2E7EF;
+      --success: #0F766E;
+      --success-bg: #CCFBF1;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 28px -6px rgba(16, 24, 39, 0.08), 0 2px 6px -1px rgba(16, 24, 39, 0.04);
+      --shadow-hover: 0 18px 38px -8px rgba(16, 24, 39, 0.16), 0 6px 14px -2px rgba(214, 168, 79, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: rgba(214, 168, 79, 0.22);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button, a[href^="tel:"] {
+      min-height: 44px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1340px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Top Demo Notice Strip */
+    .top-demo-bar {
+      background: #0A0F1A;
+      color: #E2E8F0;
+      font-size: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(214, 168, 79, 0.25);
+    }
+    .top-demo-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gold-chip {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 168, 79, 0.45);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 24, 39, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(214, 168, 79, 0.24);
+      color: #FFFFFF;
+      width: 100%;
+    }
+    .header-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(214, 168, 79, 0.32);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.1;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 18.5px;
+      }
+    }
+    .brand-title span {
+      color: var(--gold);
+    }
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #9FB0C9;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    /* Desktop Navigation */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 3px;
+    }
+    @media (min-width: 1120px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+    .nav-item-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #CBD5E1;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-item-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-item-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border-color: rgba(214, 168, 79, 0.45);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .header-pill-btn {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(214, 168, 79, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .header-pill-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .hamburger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 1120px) {
+      .hamburger-btn {
+        display: none;
+      }
+    }
+
+    /* Search Strip in Header */
+    .header-search-row {
+      padding: 0 0 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--navy-2);
+      border: 1.5px solid rgba(214, 168, 79, 0.35);
+      border-radius: 14px;
+      padding: 2px 8px 2px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(214, 168, 79, 0.22);
+    }
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 14px;
+      min-height: 40px;
+      padding: 4px 8px;
+    }
+    .search-input::placeholder {
+      color: #8A9BB5;
+    }
+    .search-input:focus {
+      outline: none;
+    }
+
+    /* Mobile Nav Drawer */
+    .mobile-drawer {
+      display: none;
+      background: var(--navy-2);
+      border-top: 1px solid rgba(214, 168, 79, 0.25);
+      padding: 14px 16px 20px;
+    }
+    .mobile-drawer.open {
+      display: block;
+    }
+    .mobile-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .mobile-drawer-link {
+      background: var(--navy);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .mobile-drawer-link.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      padding-top: 22px;
+      padding-bottom: 56px;
+    }
+    .view-section.active {
+      display: block;
+      animation: fadeSlide 0.24s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(214, 168, 79, 0.28);
+      transition: all 0.18s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(214, 168, 79, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-2);
+      border-color: var(--gold);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: #FFFDF7;
+    }
+
+    /* Hero Luxury Banner */
+    .hero-luxury {
+      background: radial-gradient(circle at 85% 20%, rgba(214, 168, 79, 0.22), transparent 48%),
+                  linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #0B111C 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid rgba(214, 168, 79, 0.32);
+      box-shadow: 0 20px 44px rgba(16, 24, 39, 0.22);
+    }
+    @media (min-width: 768px) {
+      .hero-luxury {
+        padding: 34px;
+      }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+    .hero-h1 {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 10px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 768px) {
+      .hero-h1 {
+        font-size: 36px;
+      }
+    }
+    .hero-h1 span {
+      color: var(--gold);
+    }
+
+    /* =========================================================================
+       REALISTIC UZBEK CAR LICENSE PLATE GRAPHIC (LARGE, BOLD, JETBRAINS MONO)
+       ========================================================================= */
+    .car-plate {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 3px solid #111827;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: stretch;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(16, 24, 39, 0.16), inset 0 0 0 1.5px rgba(214, 168, 79, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      color: #0F172A;
+      user-select: none;
+      max-width: 100%;
+    }
+    .plate-region-box {
+      background: #F8FAFC;
+      border-right: 2.5px solid #111827;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+    }
+    @media (min-width: 640px) {
+      .plate-region-box {
+        padding: 8px 12px;
+        min-width: 56px;
+      }
+    }
+    .plate-flag-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, #0099B5 33%, #FFFFFF 33%, #FFFFFF 66%, #1EB53A 66%);
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      margin-bottom: 3px;
+    }
+    .plate-region-code {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      color: #0F172A;
+    }
+    @media (min-width: 640px) {
+      .plate-region-code {
+        font-size: 22px;
+      }
+    }
+    .plate-uz-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .plate-main-box {
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .plate-main-box {
+        padding: 8px 16px;
+        gap: 10px;
+      }
+    }
+    .plate-digits {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #0F172A;
+    }
+    @media (min-width: 640px) {
+      .plate-digits {
+        font-size: 30px;
+      }
+    }
+    .plate-series {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #101827;
+    }
+    @media (min-width: 640px) {
+      .plate-series {
+        font-size: 23px;
+      }
+    }
+
+    /* Section Headings */
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 32px;
+      margin-bottom: 16px;
+    }
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold-dark);
+      display: block;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 2px 0 0;
+      letter-spacing: -0.015em;
+    }
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 25px;
+      }
+    }
+
+    /* =========================================================================
+       PLATES GRID: 2 COLUMNS ON MOBILE, RESPONSIVE UP TO 4 COLUMNS DESKTOP
+       ========================================================================= */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .plates-grid {
+        gap: 18px;
+      }
+    }
+    @media (min-width: 980px) {
+      .plates-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1260px) {
+      .plates-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .lot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .lot-card {
+        padding: 18px;
+      }
+    }
+    .lot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold);
+    }
+
+    .lot-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .status-live {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .status-ended {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .fav-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      min-width: 34px;
+      min-height: 34px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .fav-btn.active {
+      background: #FEF3C7;
+      border-color: var(--gold);
+      color: #B45309;
+    }
+
+    .lot-plate-center {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 12px;
+    }
+
+    .lot-prices-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+    }
+    @media (min-width: 640px) {
+      .lot-prices-box {
+        padding: 11px 12px;
+        font-size: 12.5px;
+      }
+    }
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .price-line:last-child {
+      margin-bottom: 0;
+    }
+    .current-bid-val {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 12.5px;
+    }
+    @media (min-width: 640px) {
+      .current-bid-val {
+        font-size: 14px;
+      }
+    }
+
+    .countdown-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(214, 168, 79, 0.14);
+      border: 1px solid rgba(214, 168, 79, 0.35);
+      border-radius: 10px;
+      padding: 6px 9px;
+      margin-bottom: 10px;
+    }
+    .mono-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: #8A6114;
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+    .pattern-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-top: 12px;
+    }
+    .pattern-pill {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      border-radius: 11px;
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pattern-pill:hover {
+      border-color: var(--gold);
+    }
+    .pattern-pill.active {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border-color: var(--navy);
+    }
+
+    /* Cards & Forms */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 860px) {
+      .two-col-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+    .err-msg {
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 4px;
+      display: none;
+    }
+    .err-msg.show {
+      display: block;
+    }
+
+    .disclaimer-box {
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* Profile Tabs */
+    .profile-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .profile-tab-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .profile-tab-btn.active {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border-color: var(--navy);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 15, 26, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-window {
+      background: #FFFFFF;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 26px 60px rgba(10, 15, 26, 0.35);
+      animation: fadeSlide 0.2s ease;
+    }
+    .modal-header-navy {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #FFFFFF;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .modal-close-x {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      left: 14px;
+      right: 14px;
+      max-width: 440px;
+      margin-left: auto;
+      z-index: 70;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(214, 168, 79, 0.5);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 16px 36px rgba(10, 15, 26, 0.35);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      pointer-events: none;
+    }
+    .toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #9FB0C9;
+      padding: 40px 0 24px;
+      border-top: 2px solid rgba(214, 168, 79, 0.3);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      }
+    }
+    .footer-nav-btn {
+      background: transparent;
+      border: none;
+      color: #9FB0C9;
+      font-size: 13px;
+      padding: 4px 0;
+      min-height: 36px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-nav-btn:hover {
+      color: var(--gold-bright);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YUQORI DEMO OGOHLANTIRISH SATRI -->
+  <div class="top-demo-bar">
+    <div class="container top-demo-inner">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="gold-chip">Demo Simulyatsiya</span>
+        <span>Rasmiy davlat auksioni yoki davlat reyestriga ulanmagan.</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="color:var(--gold-bright); font-weight:700;">⏱ Jonli hisoblagich faol</span>
+        <button type="button" onclick="openView('admin')" style="background:rgba(214,168,79,0.18); color:var(--gold-bright); border:1px solid rgba(214,168,79,0.4); border-radius:8px; padding:3px 9px; min-height:28px; font-size:11.5px; font-weight:700; cursor:pointer;">
+          Admin Demo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER + NAVIGATSIYA + QIDIRUV + MOBIL MENYU -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main-row">
+        <!-- LOGO -->
+        <button type="button" onclick="openView('home')" class="brand-btn" aria-label="AUTO NUMBER AUCTION bosh sahifa">
+          <span class="brand-emblem" aria-hidden="true">777</span>
+          <span>
+            <span class="brand-title">AUTO NUMBER <span>AUCTION</span></span>
+            <span class="brand-sub">Elektron Raqam Auksioni (Demo)</span>
+          </span>
+        </button>
+
+        <!-- DESKTOP MENYU -->
+        <nav class="desktop-nav" aria-label="Asosiy navigatsiya">
+          <button type="button" data-view="home" onclick="openView('home')" class="nav-item-btn active">Bosh sahifa</button>
+          <button type="button" data-view="live" onclick="openView('live')" class="nav-item-btn">Jonli auksion</button>
+          <button type="button" data-view="catalog" onclick="openView('catalog')" class="nav-item-btn">Raqamlar katalogi</button>
+          <button type="button" data-view="rules" onclick="openView('rules')" class="nav-item-btn">Auksion qoidalari</button>
+          <button type="button" data-view="profile" onclick="openView('profile')" class="nav-item-btn">Profil</button>
+          <button type="button" data-view="admin" onclick="openView('admin')" class="nav-item-btn">Admin Demo</button>
+        </nav>
+
+        <!-- PROFIL & HAMBURGER -->
+        <div class="header-actions">
+          <button type="button" onclick="openView('profile')" class="header-pill-btn" aria-label="Foydalanuvchi profili">
+            <span>👤</span>
+            <span id="header-user-badge">Profil</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="hamburger-btn" aria-label="Mobil menyuni ochish" aria-expanded="false">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- QIDIRUV PANELI -->
+      <div class="header-search-row">
+        <div class="search-box">
+          <span style="color:var(--gold); font-size:16px;" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="global-plate-search"
+            oninput="handlePlateSearchInput(this.value)"
+            placeholder="Raqam, seriya yoki hudud bo‘yicha qidiring (masalan: 777, 001, VIP, 01)..."
+            class="search-input"
+            aria-label="Davlat raqamini qidirish"
+          />
+          <button type="button" id="clear-search-btn" onclick="clearPlateSearch()" style="display:none; background:rgba(255,255,255,0.12); color:#E2E8F0; border:none; border-radius:8px; padding:4px 9px; min-height:32px; font-size:11.5px; font-weight:700; cursor:pointer;">
+            ✕
+          </button>
+        </div>
+        <button type="button" onclick="executePlateSearch()" class="btn-gold" style="padding:10px 15px;">
+          Qidirish
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBIL MENYU -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="mobile-drawer-grid">
+        <button type="button" data-view="home" onclick="openView('home'); closeMobileMenu()" class="mobile-drawer-link active">🏠 Bosh sahifa</button>
+        <button type="button" data-view="live" onclick="openView('live'); closeMobileMenu()" class="mobile-drawer-link">🔥 Jonli auksion</button>
+        <button type="button" data-view="catalog" onclick="openView('catalog'); closeMobileMenu()" class="mobile-drawer-link">🔢 Raqamlar katalogi</button>
+        <button type="button" data-view="rules" onclick="openView('rules'); closeMobileMenu()" class="mobile-drawer-link">📜 Auksion qoidalari</button>
+        <button type="button" data-view="profile" onclick="openView('profile'); closeMobileMenu()" class="mobile-drawer-link">👤 Profil</button>
+        <button type="button" data-view="admin" onclick="openView('admin'); closeMobileMenu()" class="mobile-drawer-link">⚙️ Admin Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY BO‘LIMLAR -->
+  <main>
+
+    <!-- ===================================================================== -->
+    <!-- 1. BOSH SAHIFA (HOME)                                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="container">
+
+        <!-- HERO + FEATURED LIVE PLATE -->
+        <div class="hero-luxury">
+          <div class="hero-grid">
+            <div>
+              <span class="gold-chip">★ Premium Demo Auksion Platformasi</span>
+              <h1 class="hero-h1">Noyob avtomobil davlat raqamlarini <span>onlayn auksionda</span> yutib oling</h1>
+              <p style="margin:0 0 18px; font-size:14px; color:#CBD5E1; max-width:580px;">
+                <strong>AUTO NUMBER AUCTION</strong> — 777, 001, 010, 707, 888, 100, 555 va 999 kabi tanlangan raqamlar bo‘yicha interaktiv demo auksion platformasi.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" onclick="openView('live')" class="btn-gold">
+                  🔥 Jonli auksionga o‘tish
+                </button>
+                <button type="button" onclick="openView('catalog')" class="btn-navy" style="background:rgba(255,255,255,0.08);">
+                  Raqamlar katalogi ›
+                </button>
+              </div>
+            </div>
+
+            <div id="hero-spotlight-card" style="background:rgba(16,24,39,0.72); border:1px solid rgba(214,168,79,0.4); border-radius:20px; padding:18px; text-align:center;"></div>
+          </div>
+        </div>
+
+        <!-- DEMO DISKLAYMER -->
+        <div class="disclaimer-box" style="margin-top:20px;">
+          <span class="gold-chip" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">Demo</span>
+          <div>
+            <strong>Muhim ogohlantirish:</strong> Ushbu sayt faqat <strong>demo simulyatsiya</strong> hisoblanadi. Haqiqiy davlat auksioni, YHXX yoki biron-bir davlat reyestriga ulanmagan; barcha narxlar va takliflar namoyish maqsadida ishlaydi.
+          </div>
+        </div>
+
+        <!-- MASHHUR RAQAMLAR (TELEFONDA 2 USTUNLI) -->
+        <div class="section-top">
+          <div>
+            <span class="section-kicker">Top lotlar</span>
+            <h2 class="section-title">Mashhur avtomobil raqamlari</h2>
+          </div>
+          <button type="button" onclick="openView('catalog')" class="btn-outline" style="padding:8px 13px; min-height:38px;">
+            Barcha raqamlar ›
+          </button>
+        </div>
+        <div id="home-popular-grid" class="plates-grid"></div>
+
+        <!-- AUKSION QOIDALARI QISQACHA -->
+        <div class="card-box" style="margin-top:32px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div>
+              <span class="section-kicker">Qanday ishlaydi</span>
+              <h2 class="section-title" style="margin:0;">Auksion qoidalari (qisqacha)</h2>
+            </div>
+            <button type="button" onclick="openView('rules')" class="btn-outline" style="padding:8px 13px; min-height:38px;">
+              To‘liq qoidalar ›
+            </button>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; font-size:13.5px; color:#334155;">
+            <div style="background:var(--bg); padding:14px; border-radius:14px; border:1px solid var(--border);">
+              <strong>1. Lotni tanlang:</strong> Katalog yoki jonli auksiondan kerakli raqamni oching.
+            </div>
+            <div style="background:var(--bg); padding:14px; border-radius:14px; border:1px solid var(--border);">
+              <strong>2. Taklif bering:</strong> Joriy narxdan yuqori summani (minimal qadam: 500 000 so‘m) kiriting.
+            </div>
+            <div style="background:var(--bg); padding:14px; border-radius:14px; border:1px solid var(--border);">
+              <strong>3. Vaqt tugaguncha kuzating:</strong> Countdown taymeri tugagach lot yakunlanadi va tarixda saqlanadi.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. JONLI AUKSION (LIVE AUCTION)                                      -->
+    <!-- ===================================================================== -->
+    <section id="view-live" class="view-section">
+      <div class="container">
+        <div class="section-top" style="margin-top:0;">
+          <div>
+            <span class="section-kicker">Real vaqt taymeri</span>
+            <h1 class="section-title">Jonli auksion lotlari</h1>
+          </div>
+          <button type="button" onclick="openView('admin')" class="btn-outline" style="padding:8px 13px; min-height:38px;">
+            + Yangi lot qo‘shish (Admin Demo)
+          </button>
+        </div>
+
+        <div id="live-lots-grid" class="plates-grid"></div>
+
+        <!-- TANLANGAN LOT BO‘YICHA TEZKOR TAKLIF VA TARIX -->
+        <div class="two-col-grid" style="margin-top:26px;">
+          <div class="card-box">
+            <h2 style="margin:0 0 10px; font-size:18px; font-weight:800;">Tezkor taklif berish paneli</h2>
+            <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+              Faol lotni tanlang va joriy narxdan yuqori demo taklif kiriting.
+            </p>
+            <form id="quick-live-bid-form" onsubmit="handleQuickLiveBid(event)" novalidate style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label class="form-label" for="quick-lot-select">Faol auksion loti</label>
+                <select id="quick-lot-select" onchange="syncQuickBidPlaceholder()" class="form-control"></select>
+              </div>
+              <div>
+                <label class="form-label" for="quick-bid-amount">Taklif summasi (so‘mda) *</label>
+                <input type="number" id="quick-bid-amount" step="100000" class="form-control" />
+                <div id="quick-bid-error" class="err-msg">Summa joriy taklif + 500 000 so‘mdan kam bo‘lmasligi kerak.</div>
+              </div>
+              <button type="submit" class="btn-gold" style="width:100%;">🔨 Taklif berish</button>
+            </form>
+          </div>
+
+          <div class="card-box">
+            <h2 style="margin:0 0 10px; font-size:18px; font-weight:800;">Oxirgi takliflar jurnali (Demo)</h2>
+            <div id="live-bid-stream" style="max-height:280px; overflow-y:auto; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. RAQAMLAR KATALOGI (CATALOG + SEARCH + PRICE + PATTERN FILTERS)    -->
+    <!-- ===================================================================== -->
+    <section id="view-catalog" class="view-section">
+      <div class="container">
+        <div class="section-top" style="margin-top:0;">
+          <div>
+            <span class="section-kicker">Barcha lotlar</span>
+            <h1 class="section-title">Raqamlar katalogi</h1>
+          </div>
+          <span id="catalog-count-label" style="font-size:13px; font-weight:700; color:var(--muted);"></span>
+        </div>
+
+        <div class="filter-panel">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; align-items:end;">
+            <div>
+              <label class="form-label" for="filter-min-price">Minimal narx (so‘m)</label>
+              <input type="number" id="filter-min-price" oninput="renderCatalogLots()" placeholder="0" min="0" step="500000" class="form-control" />
+            </div>
+            <div>
+              <label class="form-label" for="filter-max-price">Maksimal narx (so‘m)</label>
+              <input type="number" id="filter-max-price" oninput="renderCatalogLots()" placeholder="Cheklovsiz" min="0" step="500000" class="form-control" />
+            </div>
+            <div>
+              <label class="form-label" for="filter-sort-by">Saralash</label>
+              <select id="filter-sort-by" onchange="renderCatalogLots()" class="form-control">
+                <option value="featured">Tavsiya etilgan</option>
+                <option value="price-asc">Narx: pastdan yuqoriga</option>
+                <option value="price-desc">Narx: yuqoridan pastga</option>
+                <option value="bids-desc">Takliflar soni ko‘pligi</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" onclick="resetAllCatalogFilters()" class="btn-outline" style="width:100%;">
+                Filtrlarni tozalash
+              </button>
+            </div>
+          </div>
+
+          <!-- CHIROYLI RAQAMLAR BO‘YICHA FILTER -->
+          <div id="pattern-filter-pills" class="pattern-pills"></div>
+        </div>
+
+        <div id="catalog-lots-grid" class="plates-grid"></div>
+        <div id="catalog-no-results" class="card-box" style="display:none; text-align:center; padding:34px 18px;">
+          <p style="margin:0 0 12px; font-weight:700;">Tanlangan filtr bo‘yicha raqam topilmadi.</p>
+          <button type="button" onclick="resetAllCatalogFilters()" class="btn-gold">Barcha raqamlarni ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. AUKSION QOIDALARI                                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-rules" class="view-section">
+      <div class="container">
+        <div class="section-top" style="margin-top:0;">
+          <div>
+            <span class="section-kicker">Tartib va shartlar</span>
+            <h1 class="section-title">Auksion qoidalari va Demo ma’lumoti</h1>
+          </div>
+        </div>
+
+        <div class="disclaimer-box" style="margin-bottom:20px;">
+          <span class="gold-chip" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">Rasmiy emas</span>
+          <div>
+            <strong>Demo tizim bayonoti:</strong> AUTO NUMBER AUCTION — o‘quv va namoyish maqsadida yaratilgan elektron demo platforma. Haqiqiy davlat auksioni tizimiga yoki davlat reyestriga ulanmagan; pul mablag‘lari yechilmaydi va rasmiy huquqiy majburiyat yuzaga keltirmaydi.
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card-box">
+            <h2 style="margin:0 0 12px; font-size:18px; font-weight:800;">Ishtirok etish bosqichlari</h2>
+            <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:#334155;">
+              <li><strong>Raqamni tanlash:</strong> Katalog yoki Jonli auksion sahifasida lotni ko‘rib chiqing.</li>
+              <li><strong>Minimal qadam:</strong> Har bir yangi taklif joriy taklifdan kamida <strong>500 000 so‘m</strong> yuqori bo‘lishi shart.</li>
+              <li><strong>Vaqt chegarasi:</strong> Countdown hisoblagichi 00:00:00 ga yetganda lot avtomatik yakunlanadi.</li>
+              <li><strong>Tarix va profil:</strong> Barcha takliflar va yakunlangan lotlar <em>Profil</em> bo‘limida va <em>localStorage</em>da saqlanadi.</li>
+            </ol>
+          </div>
+
+          <div class="card-box">
+            <h2 style="margin:0 0 12px; font-size:18px; font-weight:800;">Tez-tez beriladigan savollar (FAQ)</h2>
+            <div style="font-size:13.5px; color:#334155; display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <strong>Savol:</strong> Sahifani yangilaganda takliflar va qo‘shilgan lotlar saqlanadimi?<br/>
+                <strong>Javob:</strong> Ha, barcha o‘zgarishlar brauzeringizdagi <code>localStorage</code> xotirasida saqlanadi.
+              </div>
+              <div>
+                <strong>Savol:</strong> Yangi raqam qo‘shish va auksionni yopish qanday ishlaydi?<br/>
+                <strong>Javob:</strong> <em>Admin Demo</em> bo‘limidan yangi demo raqam yaratishingiz yoki istalgan faol auksionni muddatidan oldin yopishingiz mumkin.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. PROFIL (MENING TAKLIFLARIM, AUKSION TARIXI, SEVIMLI RAQAMLAR)     -->
+    <!-- ===================================================================== -->
+    <section id="view-profile" class="view-section">
+      <div class="container">
+        <div class="section-top" style="margin-top:0;">
+          <div>
+            <span class="section-kicker">Shaxsiy demo kabinet</span>
+            <h1 class="section-title">Foydalanuvchi profili</h1>
+          </div>
+          <button type="button" onclick="resetDemoPlatformData()" class="btn-outline" style="color:var(--danger); border-color:#FECACA;">
+            ↺ Demo ma’lumotlarni tiklash
+          </button>
+        </div>
+
+        <div class="card-box" style="margin-bottom:20px;">
+          <form onsubmit="saveDemoProfile(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; align-items:end;">
+            <div>
+              <label class="form-label" for="profile-name-input">Ishtirokchi ismi (Demo)</label>
+              <input type="text" id="profile-name-input" class="form-control" placeholder="Masalan: Azizbek Rustamov" />
+            </div>
+            <div>
+              <label class="form-label" for="profile-phone-input">Telefon (Demo)</label>
+              <input type="tel" id="profile-phone-input" class="form-control" placeholder="+998 95 061 10 12" />
+            </div>
+            <div>
+              <button type="submit" class="btn-gold" style="width:100%;">Profilni saqlash</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="profile-tabs" role="tablist">
+          <button type="button" data-ptab="bids" onclick="switchProfileTab('bids')" class="profile-tab-btn active">
+            Mening takliflarim (<span id="count-my-bids">0</span>)
+          </button>
+          <button type="button" data-ptab="history" onclick="switchProfileTab('history')" class="profile-tab-btn">
+            Auksion tarixi (<span id="count-auction-history">0</span>)
+          </button>
+          <button type="button" data-ptab="favorites" onclick="switchProfileTab('favorites')" class="profile-tab-btn">
+            Sevimli raqamlar (<span id="count-favorites">0</span>)
+          </button>
+        </div>
+
+        <div id="profile-tab-content" class="card-box"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. ADMIN DEMO (RAQAM QO‘SHISH, NARX/VAQT BELGILASH, AUKSIONNI YOPISH) -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="view-section">
+      <div class="container">
+        <div class="section-top" style="margin-top:0;">
+          <div>
+            <span class="section-kicker">Boshqaruv paneli</span>
+            <h1 class="section-title">Admin Demo — Lotlarni boshqarish</h1>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- YANGI RAQAM QO‘SHISH FORMASI -->
+          <div class="card-box">
+            <h2 style="margin:0 0 12px; font-size:18px; font-weight:800;">Yangi davlat raqami qo‘shish</h2>
+            <form id="admin-add-plate-form" onsubmit="handleAdminAddPlate(event)" novalidate style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:grid; grid-template-columns:1fr 1.3fr 1.2fr; gap:10px;">
+                <div>
+                  <label class="form-label" for="admin-region">Hudud kodi *</label>
+                  <select id="admin-region" class="form-control">
+                    <option value="01">01 (Toshkent)</option>
+                    <option value="10">10 (Toshkent vil.)</option>
+                    <option value="20">20 (Sirdaryo)</option>
+                    <option value="30">30 (Jizzax)</option>
+                    <option value="40">40 (Farg‘ona)</option>
+                    <option value="50">50 (Namangan)</option>
+                    <option value="60">60 (Andijon)</option>
+                    <option value="70">70 (Qashqadaryo)</option>
+                    <option value="75">75 (Surxondaryo)</option>
+                    <option value="80">80 (Buxoro)</option>
+                    <option value="85">85 (Navoiy)</option>
+                    <option value="90">90 (Xorazm)</option>
+                    <option value="95">95 (Qoraqalpog‘iston)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="admin-number">3 xonali raqam *</label>
+                  <input type="text" id="admin-number" maxlength="3" placeholder="777" class="form-control" style="font-family:'JetBrains Mono',monospace; font-weight:800;" />
+                  <div id="admin-err-num" class="err-msg">3 ta raqam kiriting (masalan: 777).</div>
+                </div>
+                <div>
+                  <label class="form-label" for="admin-series">Seriya (3 harf) *</label>
+                  <input type="text" id="admin-series" maxlength="3" placeholder="VIP" class="form-control" style="font-family:'JetBrains Mono',monospace; font-weight:800; text-transform:uppercase;" />
+                  <div id="admin-err-ser" class="err-msg">3 ta harf kiriting (masalan: VIP).</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                  <label class="form-label" for="admin-start-price">Boshlang‘ich narx (so‘m) *</label>
+                  <input type="number" id="admin-start-price" step="500000" min="500000" placeholder="15000000" class="form-control" />
+                  <div id="admin-err-price" class="err-msg">Kamida 500 000 so‘m kiriting.</div>
+                </div>
+                <div>
+                  <label class="form-label" for="admin-duration-mins">Auksion davomiyligi (daqiqa) *</label>
+                  <input type="number" id="admin-duration-mins" min="1" max="10080" value="180" class="form-control" />
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="admin-tag">Chiroyli raqam toifasi</label>
+                <select id="admin-tag" class="form-control">
+                  <option value="Triple">Bir xil raqamlar (777, 888, 555, 999)</option>
+                  <option value="Round">Yuzlik / nol bilan (001, 010, 100)</option>
+                  <option value="Mirror">Ko‘zguli / simmetrik (707, 010)</option>
+                  <option value="VIP">VIP / Premium</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-gold" style="width:100%;">
+                + Lotni auksionga qo‘shish
+              </button>
+            </form>
+          </div>
+
+          <!-- MAVJUD LOTLARNI YOPISH / BOSHQARISH -->
+          <div class="card-box">
+            <h2 style="margin:0 0 12px; font-size:18px; font-weight:800;">Lotlarni yopish va boshqarish</h2>
+            <div id="admin-lots-manager" style="max-height:420px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-size:18px; font-weight:800; color:#FFFFFF; margin-bottom:8px;">
+            AUTO NUMBER <span style="color:var(--gold);">AUCTION</span>
+          </div>
+          <p style="margin:0 0 10px; font-size:12.5px; line-height:1.55;">
+            Elektron avtomobil raqamlari auksioni — demo simulyatsiya platformasi. Haqiqiy davlat auksioni yoki davlat reyestriga ulanmagan.
+          </p>
+          <span class="gold-chip">100% LocalStorage Demo</span>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:#FFFFFF; margin-bottom:8px;">Bo‘limlar</div>
+          <button type="button" onclick="openView('home')" class="footer-nav-btn">Bosh sahifa</button><br/>
+          <button type="button" onclick="openView('live')" class="footer-nav-btn">Jonli auksion</button><br/>
+          <button type="button" onclick="openView('catalog')" class="footer-nav-btn">Raqamlar katalogi</button><br/>
+          <button type="button" onclick="openView('rules')" class="footer-nav-btn">Auksion qoidalari</button>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:#FFFFFF; margin-bottom:8px;">Kabinet va Admin</div>
+          <button type="button" onclick="openView('profile')" class="footer-nav-btn">Profil & Takliflarim</button><br/>
+          <button type="button" onclick="openView('admin')" class="footer-nav-btn">Admin Demo paneli</button><br/>
+          <button type="button" onclick="resetDemoPlatformData()" class="footer-nav-btn">Demo ma’lumotlarni tiklash</button>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:#FFFFFF; margin-bottom:8px;">Eslatma</div>
+          <p style="margin:0; font-size:12.5px;">
+            Barcha takliflar, sevimli raqamlar va auksion tarixi faqat brauzeringizdagi demo xotirada saqlanadi.
+          </p>
+        </div>
+      </div>
+
+      <div style="padding-top:16px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12px; color:#64748B;">
+        <span>© 2026 AUTO NUMBER AUCTION (Demo).</span>
+        <span>Davlat reyestriga ulanmagan simulyatsiya</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TAKLIF BERISH MODAL OYNASI                                            -->
+  <!-- ===================================================================== -->
+  <div id="bid-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bid-modal-title">
+    <div class="modal-window">
+      <div class="modal-header-navy">
+        <div>
+          <h3 id="bid-modal-title" style="margin:0; font-size:18px; font-weight:800;">🔨 Auksionda qatnashish</h3>
+          <p id="bid-modal-sub" style="margin:2px 0 0; font-size:12px; color:var(--gold-bright);">Demo taklif kiritish</p>
+        </div>
+        <button type="button" onclick="closeBidModal()" class="modal-close-x" aria-label="Yopish">✕</button>
+      </div>
+
+      <div style="padding:20px;">
+        <div id="bid-modal-plate-preview" style="display:flex; justify-content:center; margin-bottom:14px;"></div>
+
+        <div id="bid-modal-stats" style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:14px; font-size:13px;"></div>
+
+        <form id="modal-bid-form" onsubmit="handleModalBidSubmit(event)" novalidate style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label class="form-label" for="modal-bid-amount">Yangi taklif summasi (so‘mda) *</label>
+            <input type="number" id="modal-bid-amount" step="100000" class="form-control" style="font-family:'JetBrains Mono',monospace; font-weight:800; font-size:16px;" />
+            <div id="modal-bid-error" class="err-msg">Summa joriy taklif + 500 000 so‘mdan kam bo‘lmasligi kerak.</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label class="form-label" for="modal-bidder-name">Ishtirokchi ismi (ixtiyoriy)</label>
+              <input type="text" id="modal-bidder-name" class="form-control" placeholder="Demo Ishtirokchi" />
+            </div>
+            <div>
+              <label class="form-label" for="modal-bidder-phone">Telefon (ixtiyoriy)</label>
+              <input type="tel" id="modal-bidder-phone" class="form-control" placeholder="+998 95 061 10 12" />
+            </div>
+          </div>
+
+          <button type="submit" id="modal-bid-submit-btn" class="btn-gold" style="width:100%; padding:13px; font-size:15px;">
+            ✓ Taklifni tasdiqlash (Demo)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="auction-toast" class="toast-banner" role="status" aria-live="polite">
+    <span id="auction-toast-text">Tayyor</span>
+  </div>
+
+  <!-- =========================================================================
+       AUTO NUMBER AUCTION JAVASCRIPT (COUNTDOWN, BIDS, FILTERS, ADMIN, STORAGE)
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      const MIN_BID_INCREMENT = 500000; // 500 000 so'm minimal qadam
+
+      const PATTERN_FILTERS = [
+        { key: "ALL", label: "Barchasi" },
+        { key: "777", label: "777" },
+        { key: "001", label: "001" },
+        { key: "010", label: "010" },
+        { key: "707", label: "707" },
+        { key: "888", label: "888" },
+        { key: "100", label: "100" },
+        { key: "555", label: "555" },
+        { key: "999", label: "999" },
+        { key: "MIRROR", label: "Ko‘zguli / Simmetrik" },
+        { key: "TRIPLE", label: "Bir xil raqamlar" }
+      ];
+
+      function buildInitialLots() {
+        const now = Date.now();
+        const mins = (m) => now + m * 60 * 1000;
+
+        return [
+          {
+            id: "lot-777-aaa",
+            region: "01",
+            number: "777",
+            series: "AAA",
+            tag: "Triple",
+            startPrice: 45000000,
+            currentBid: 52500000,
+            bidCount: 6,
+            endTime: mins(145),
+            status: "LIVE",
+            featured: true
+          },
+          {
+            id: "lot-001-zzz",
+            region: "01",
+            number: "001",
+            series: "ZZZ",
+            tag: "Round",
+            startPrice: 60000000,
+            currentBid: 68000000,
+            bidCount: 9,
+            endTime: mins(95),
+            status: "LIVE",
+            featured: true
+          },
+          {
+            id: "lot-888-top",
+            region: "10",
+            number: "888",
+            series: "TOP",
+            tag: "Triple",
+            startPrice: 38000000,
+            currentBid: 41500000,
+            bidCount: 4,
+            endTime: mins(210),
+            status: "LIVE",
+            featured: true
+          },
+          {
+            id: "lot-555-vip",
+            region: "01",
+            number: "555",
+            series: "VIP",
+            tag: "Triple",
+            startPrice: 32000000,
+            currentBid: 35000000,
+            bidCount: 5,
+            endTime: mins(64),
+            status: "LIVE",
+            featured: true
+          },
+          {
+            id: "lot-100-pro",
+            region: "20",
+            number: "100",
+            series: "PRO",
+            tag: "Round",
+            startPrice: 18000000,
+            currentBid: 19500000,
+            bidCount: 3,
+            endTime: mins(320),
+            status: "LIVE",
+            featured: false
+          },
+          {
+            id: "lot-999-lux",
+            region: "30",
+            number: "999",
+            series: "LUX",
+            tag: "Triple",
+            startPrice: 42000000,
+            currentBid: 46000000,
+            bidCount: 7,
+            endTime: mins(180),
+            status: "LIVE",
+            featured: false
+          },
+          {
+            id: "lot-010-max",
+            region: "01",
+            number: "010",
+            series: "MAX",
+            tag: "Mirror",
+            startPrice: 24000000,
+            currentBid: 26500000,
+            bidCount: 4,
+            endTime: mins(125),
+            status: "LIVE",
+            featured: false
+          },
+          {
+            id: "lot-707-sky",
+            region: "40",
+            number: "707",
+            series: "SKY",
+            tag: "Mirror",
+            startPrice: 22000000,
+            currentBid: 23000000,
+            bidCount: 2,
+            endTime: mins(260),
+            status: "LIVE",
+            featured: false
+          },
+          {
+            id: "lot-777-vip",
+            region: "01",
+            number: "777",
+            series: "VIP",
+            tag: "Triple",
+            startPrice: 55000000,
+            currentBid: 61000000,
+            bidCount: 8,
+            endTime: mins(48),
+            status: "LIVE",
+            featured: false
+          },
+          {
+            id: "lot-001-gold",
+            region: "50",
+            number: "001",
+            series: "GLD",
+            tag: "Round",
+            startPrice: 29000000,
+            currentBid: 31000000,
+            bidCount: 3,
+            endTime: now - 15 * 60 * 1000,
+            status: "ENDED",
+            featured: false
+          },
+          {
+            id: "lot-888-king",
+            region: "60",
+            number: "888",
+            series: "KNG",
+            tag: "Triple",
+            startPrice: 27000000,
+            currentBid: 30500000,
+            bidCount: 6,
+            endTime: now - 40 * 60 * 1000,
+            status: "ENDED",
+            featured: false
+          },
+          {
+            id: "lot-555-ace",
+            region: "01",
+            number: "555",
+            series: "ACE",
+            tag: "Triple",
+            startPrice: 34000000,
+            currentBid: 37000000,
+            bidCount: 5,
+            endTime: mins(195),
+            status: "LIVE",
+            featured: false
+          }
+        ];
+      }
+
+      const STORAGE_KEYS = {
+        lots: "auto_number_auction_lots_v1",
+        bids: "auto_number_auction_bids_v1",
+        favorites: "auto_number_auction_favs_v1",
+        profile: "auto_number_auction_profile_v1"
+      };
+
+      let activePatternFilter = "ALL";
+      let activeProfileTab = "bids";
+      let modalSelectedLotId = null;
+
+      function formatUZS(val) {
+        return Number(val || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " so‘m";
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("auction-toast");
+        const txt = document.getElementById("auction-toast-text");
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__auctionToastTimer);
+        window.__auctionToastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 3200);
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          showToast("Xotiraga saqlashda xatolik.");
+        }
+      }
+
+      function initDefaultState() {
+        if (!localStorage.getItem(STORAGE_KEYS.lots)) {
+          saveJSON(STORAGE_KEYS.lots, buildInitialLots());
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.bids)) {
+          saveJSON(STORAGE_KEYS.bids, [
+            {
+              id: "seed-1",
+              lotId: "lot-777-aaa",
+              plateText: "01 777 AAA",
+              amount: 52500000,
+              bidder: "Demo Ishtirokchi #12",
+              time: "10 daqiqa oldin"
+            },
+            {
+              id: "seed-2",
+              lotId: "lot-001-zzz",
+              plateText: "01 001 ZZZ",
+              amount: 68000000,
+              bidder: "Demo Ishtirokchi #04",
+              time: "22 daqiqa oldin"
+            }
+          ]);
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.favorites)) {
+          saveJSON(STORAGE_KEYS.favorites, ["lot-777-aaa", "lot-001-zzz"]);
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.profile)) {
+          saveJSON(STORAGE_KEYS.profile, {
+            name: "Demo Ishtirokchi",
+            phone: "+998 95 061 10 12"
+          });
+        }
+      }
+
+      function getLots() {
+        return loadJSON(STORAGE_KEYS.lots, []);
+      }
+
+      function setLots(lots) {
+        saveJSON(STORAGE_KEYS.lots, lots);
+      }
+
+      function formatCountdown(endTimeMs) {
+        const diff = endTimeMs - Date.now();
+        if (diff <= 0) return "Yakunlangan";
+        const totalSec = Math.floor(diff / 1000);
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      }
+
+      function renderPlateBadgeHTML(lot) {
+        return `
+          <div class="car-plate" aria-label="Davlat raqami ${lot.region} ${lot.number} ${lot.series}">
+            <div class="plate-region-box">
+              <div class="plate-flag-bar"></div>
+              <span class="plate-region-code">${lot.region}</span>
+              <span class="plate-uz-tag">UZ</span>
+            </div>
+            <div class="plate-main-box">
+              <span class="plate-digits">${lot.number}</span>
+              <span class="plate-series">${lot.series}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildLotCardHTML(lot) {
+        const favs = loadJSON(STORAGE_KEYS.favorites, []);
+        const isFav = favs.includes(lot.id);
+        const isLive = lot.status === "LIVE" && lot.endTime > Date.now();
+
+        const statusBadge = isLive
+          ? `<span class="status-pill status-live">● Jonli</span>`
+          : `<span class="status-pill status-ended">Yakunlangan</span>`;
+
+        const actionBtn = isLive
+          ? `<button type="button" onclick="openBidModal('${lot.id}')" class="btn-gold" style="width:100%; padding:9px 10px; font-size:12px; min-height:40px;">🔨 Qatnashish</button>`
+          : `<button type="button" onclick="openView('profile')" class="btn-outline" style="width:100%; padding:9px 10px; font-size:12px; min-height:40px;">Tarixda ko‘rish</button>`;
+
+        return `
+          <article class="lot-card" data-lot-id="${lot.id}">
+            <div>
+              <div class="lot-meta-top">
+                ${statusBadge}
+                <button type="button" onclick="toggleFavoriteLot('${lot.id}')" class="fav-btn ${isFav ? "active" : ""}" aria-label="Sevimlilarga qo‘shish">
+                  ${isFav ? "★" : "☆"}
+                </button>
+              </div>
+              <div class="lot-plate-center">
+                ${renderPlateBadgeHTML(lot)}
+              </div>
+              <div class="lot-prices-box">
+                <div class="price-line">
+                  <span style="color:var(--muted);">Boshlang‘ich:</span>
+                  <strong>${formatUZS(lot.startPrice)}</strong>
+                </div>
+                <div class="price-line">
+                  <span style="color:var(--muted);">Joriy taklif:</span>
+                  <span class="current-bid-val">${formatUZS(lot.currentBid)}</span>
+                </div>
+                <div class="price-line">
+                  <span style="color:var(--muted);">Takliflar:</span>
+                  <strong>${lot.bidCount} ta</strong>
+                </div>
+              </div>
+              <div class="countdown-line">
+                <span>Tugash vaqti:</span>
+                <span class="mono-timer" data-countdown-for="${lot.id}">${formatCountdown(lot.endTime)}</span>
+              </div>
+            </div>
+            <div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }
+
+      // NAVIGATION
+      window.openView = function (viewName) {
+        document.querySelectorAll(".view-section").forEach((v) => v.classList.remove("active"));
+        const target = document.getElementById("view-" + viewName);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-item-btn[data-view]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-view") === viewName);
+        });
+        document.querySelectorAll(".mobile-drawer-link[data-view]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-view") === viewName);
+        });
+
+        if (viewName === "catalog") {
+          renderPatternFilterPills();
+          renderCatalogLots();
+        } else if (viewName === "live") {
+          renderLiveSection();
+        } else if (viewName === "profile") {
+          renderProfileView();
+        } else if (viewName === "admin") {
+          renderAdminManager();
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.toggleMobileMenu = function () {
+        const drawer = document.getElementById("mobile-drawer");
+        const btn = document.getElementById("mobile-menu-toggle");
+        if (!drawer) return;
+        const opened = drawer.classList.toggle("open");
+        if (btn) btn.setAttribute("aria-expanded", String(opened));
+      };
+
+      window.closeMobileMenu = function () {
+        const drawer = document.getElementById("mobile-drawer");
+        const btn = document.getElementById("mobile-menu-toggle");
+        if (drawer) drawer.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      };
+
+      // SEARCH & FILTERS
+      window.handlePlateSearchInput = function (val) {
+        const clearBtn = document.getElementById("clear-search-btn");
+        if (clearBtn) {
+          clearBtn.style.display = val && val.trim().length > 0 ? "inline-flex" : "none";
+        }
+        if (document.getElementById("view-catalog")?.classList.contains("active")) {
+          renderCatalogLots();
+        }
+      };
+
+      window.executePlateSearch = function () {
+        openView("catalog");
+        renderCatalogLots();
+      };
+
+      window.clearPlateSearch = function () {
+        const inp = document.getElementById("global-plate-search");
+        if (inp) inp.value = "";
+        handlePlateSearchInput("");
+        renderCatalogLots();
+      };
+
+      function renderPatternFilterPills() {
+        const wrap = document.getElementById("pattern-filter-pills");
+        if (!wrap) return;
+        wrap.innerHTML = PATTERN_FILTERS.map((p) => `
+          <button type="button" onclick="selectPatternFilter('${p.key}')" class="pattern-pill ${activePatternFilter === p.key ? "active" : ""}">
+            ${p.label}
+          </button>
+        `).join("");
+      }
+
+      window.selectPatternFilter = function (key) {
+        activePatternFilter = key;
+        renderPatternFilterPills();
+        renderCatalogLots();
+      };
+
+      window.resetAllCatalogFilters = function () {
+        activePatternFilter = "ALL";
+        const sInp = document.getElementById("global-plate-search");
+        if (sInp) sInp.value = "";
+        handlePlateSearchInput("");
+        const minP = document.getElementById("filter-min-price");
+        const maxP = document.getElementById("filter-max-price");
+        const sortS = document.getElementById("filter-sort-by");
+        if (minP) minP.value = "";
+        if (maxP) maxP.value = "";
+        if (sortS) sortS.value = "featured";
+        renderPatternFilterPills();
+        renderCatalogLots();
+      };
+
+      function matchesPattern(lot, patternKey) {
+        if (!patternKey || patternKey === "ALL") return true;
+        if (patternKey === "TRIPLE") {
+          return lot.number.length === 3 && lot.number[0] === lot.number[1] && lot.number[1] === lot.number[2];
+        }
+        if (patternKey === "MIRROR") {
+          return lot.number.length === 3 && lot.number[0] === lot.number[2];
+        }
+        return lot.number === patternKey;
+      }
+
+      window.renderCatalogLots = function () {
+        const grid = document.getElementById("catalog-lots-grid");
+        const empty = document.getElementById("catalog-no-results");
+        const countLbl = document.getElementById("catalog-count-label");
+        if (!grid) return;
+
+        const q = (document.getElementById("global-plate-search")?.value || "").trim().toLowerCase();
+        const minVal = Number(document.getElementById("filter-min-price")?.value || 0);
+        const maxVal = Number(document.getElementById("filter-max-price")?.value || 0);
+        const sortBy = document.getElementById("filter-sort-by")?.value || "featured";
+
+        let list = getLots().filter((lot) => {
+          const combined = `${lot.region} ${lot.number} ${lot.series} ${lot.region}${lot.number}${lot.series}`.toLowerCase();
+          const searchOk = !q || combined.includes(q);
+          const patternOk = matchesPattern(lot, activePatternFilter);
+          const minOk = !minVal || lot.currentBid >= minVal;
+          const maxOk = !maxVal || lot.currentBid <= maxVal;
+          return searchOk && patternOk && minOk && maxOk;
+        });
+
+        if (sortBy === "price-asc") {
+          list = [...list].sort((a, b) => a.currentBid - b.currentBid);
+        } else if (sortBy === "price-desc") {
+          list = [...list].sort((a, b) => b.currentBid - a.currentBid);
+        } else if (sortBy === "bids-desc") {
+          list = [...list].sort((a, b) => b.bidCount - a.bidCount);
+        }
+
+        if (countLbl) {
+          countLbl.textContent = `Topildi: ${list.length} ta lot`;
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = "";
+          if (empty) empty.style.display = "block";
+        } else {
+          if (empty) empty.style.display = "none";
+          grid.innerHTML = list.map(buildLotCardHTML).join("");
+        }
+      };
+
+      // HOME & LIVE RENDERING
+      function renderHomeSection() {
+        const lots = getLots();
+        const spotlight = document.getElementById("hero-spotlight-card");
+        const topLot = lots.find((l) => l.status === "LIVE" && l.endTime > Date.now()) || lots[0];
+        if (spotlight && topLot) {
+          spotlight.innerHTML = `
+            <div style="font-size:11px; font-weight:800; color:var(--gold-bright); text-transform:uppercase; margin-bottom:10px;">
+              Jonli Auksion Markaziy Loti
+            </div>
+            <div style="display:flex; justify-content:center; margin-bottom:12px;">
+              ${renderPlateBadgeHTML(topLot)}
+            </div>
+            <div style="font-size:13px; color:#CBD5E1; margin-bottom:6px;">
+              Joriy taklif: <strong style="color:#FFFFFF; font-size:16px;">${formatUZS(topLot.currentBid)}</strong>
+            </div>
+            <div style="font-size:12px; color:var(--gold); font-family:'JetBrains Mono',monospace; margin-bottom:14px;">
+              Qolgan vaqt: <span data-countdown-for="${topLot.id}">${formatCountdown(topLot.endTime)}</span>
+            </div>
+            <button type="button" onclick="openBidModal('${topLot.id}')" class="btn-gold" style="width:100%;">
+              🔨 Ushbu raqamga taklif berish
+            </button>
+          `;
+        }
+
+        const popGrid = document.getElementById("home-popular-grid");
+        if (popGrid) {
+          popGrid.innerHTML = lots.slice(0, 8).map(buildLotCardHTML).join("");
+        }
+      }
+
+      function renderLiveSection() {
+        const lots = getLots().filter((l) => l.status === "LIVE" && l.endTime > Date.now());
+        const grid = document.getElementById("live-lots-grid");
+        if (grid) {
+          grid.innerHTML = lots.length > 0
+            ? lots.map(buildLotCardHTML).join("")
+            : `<div class="card-box" style="grid-column:1/-1; text-align:center;">Hozirda faol lotlar yo‘q. Admin Demo bo‘limidan yangi lot qo‘shing.</div>`;
+        }
+
+        const sel = document.getElementById("quick-lot-select");
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = lots.map((l) => `<option value="${l.id}">${l.region} ${l.number} ${l.series} — ${formatUZS(l.currentBid)}</option>`).join("");
+          if (prev && lots.some((l) => l.id === prev)) sel.value = prev;
+          syncQuickBidPlaceholder();
+        }
+
+        const stream = document.getElementById("live-bid-stream");
+        if (stream) {
+          const bids = loadJSON(STORAGE_KEYS.bids, []);
+          stream.innerHTML = bids.length > 0
+            ? bids.slice(0, 12).map((b) => `
+                <div style="padding:9px 12px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <strong style="font-family:'JetBrains Mono',monospace;">${b.plateText}</strong>
+                    <span style="color:var(--muted); font-size:12px;"> • ${b.bidder}</span>
+                  </div>
+                  <div style="font-weight:800; color:var(--navy);">${formatUZS(b.amount)}</div>
+                </div>
+              `).join("")
+            : `<p style="color:var(--muted);">Hozircha takliflar yo‘q.</p>`;
+        }
+      }
+
+      window.syncQuickBidPlaceholder = function () {
+        const sel = document.getElementById("quick-lot-select");
+        const inp = document.getElementById("quick-bid-amount");
+        if (!sel || !inp) return;
+        const lot = getLots().find((l) => l.id === sel.value);
+        if (lot) {
+          const minAllowed = lot.currentBid + MIN_BID_INCREMENT;
+          inp.min = String(minAllowed);
+          inp.placeholder = `Kamida ${minAllowed.toLocaleString("ru-RU")} so‘m`;
+          if (!inp.value || Number(inp.value) < minAllowed) {
+            inp.value = String(minAllowed);
+          }
+        }
+      };
+
+      window.handleQuickLiveBid = function (ev) {
+        ev.preventDefault();
+        const lotId = document.getElementById("quick-lot-select")?.value;
+        const amount = Number(document.getElementById("quick-bid-amount")?.value || 0);
+        const errEl = document.getElementById("quick-bid-error");
+        const lot = getLots().find((l) => l.id === lotId);
+
+        if (!lot || lot.status !== "LIVE" || lot.endTime <= Date.now()) {
+          showToast("Tanlangan lot yakunlangan.");
+          return;
+        }
+        const minReq = lot.currentBid + MIN_BID_INCREMENT;
+        if (isNaN(amount) || amount < minReq) {
+          if (errEl) {
+            errEl.textContent = `Taklif kamida ${formatUZS(minReq)} bo‘lishi kerak.`;
+            errEl.classList.add("show");
+          }
+          return;
+        }
+        if (errEl) errEl.classList.remove("show");
+        recordNewBid(lotId, amount, null, null);
+      };
+
+      // BID MODAL
+      window.openBidModal = function (lotId) {
+        const lot = getLots().find((l) => l.id === lotId);
+        const modal = document.getElementById("bid-modal-backdrop");
+        if (!lot || !modal) return;
+
+        modalSelectedLotId = lotId;
+        const prof = loadJSON(STORAGE_KEYS.profile, {});
+        const minReq = lot.currentBid + MIN_BID_INCREMENT;
+
+        const prevEl = document.getElementById("bid-modal-plate-preview");
+        const statsEl = document.getElementById("bid-modal-stats");
+        const amtInp = document.getElementById("modal-bid-amount");
+        const nameInp = document.getElementById("modal-bidder-name");
+        const phoneInp = document.getElementById("modal-bidder-phone");
+        const errEl = document.getElementById("modal-bid-error");
+
+        if (prevEl) prevEl.innerHTML = renderPlateBadgeHTML(lot);
+        if (statsEl) {
+          statsEl.innerHTML = `
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Boshlang‘ich narx:</span><strong>${formatUZS(lot.startPrice)}</strong></div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Joriy eng yuqori taklif:</span><strong style="color:var(--navy);">${formatUZS(lot.currentBid)}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Minimal yangi taklif:</span><strong style="color:#8A6114;">${formatUZS(minReq)}</strong></div>
+          `;
+        }
+        if (amtInp) {
+          amtInp.min = String(minReq);
+          amtInp.value = String(minReq);
+        }
+        if (nameInp) nameInp.value = prof.name || "Demo Ishtirokchi";
+        if (phoneInp) phoneInp.value = prof.phone || "+998 95 061 10 12";
+        if (errEl) errEl.classList.remove("show");
+
+        modal.classList.add("open");
+      };
+
+      window.closeBidModal = function () {
+        modalSelectedLotId = null;
+        const modal = document.getElementById("bid-modal-backdrop");
+        if (modal) modal.classList.remove("open");
+      };
+
+      window.handleModalBidSubmit = function (ev) {
+        ev.preventDefault();
+        if (!modalSelectedLotId) return;
+        const lot = getLots().find((l) => l.id === modalSelectedLotId);
+        const amount = Number(document.getElementById("modal-bid-amount")?.value || 0);
+        const bidderName = (document.getElementById("modal-bidder-name")?.value || "").trim() || "Demo Ishtirokchi";
+        const bidderPhone = (document.getElementById("modal-bidder-phone")?.value || "").trim();
+        const errEl = document.getElementById("modal-bid-error");
+
+        if (!lot || lot.status !== "LIVE" || lot.endTime <= Date.now()) {
+          showToast("Bu auksion allaqachon yakunlangan.");
+          closeBidModal();
+          return;
+        }
+
+        const minReq = lot.currentBid + MIN_BID_INCREMENT;
+        if (isNaN(amount) || amount < minReq) {
+          if (errEl) {
+            errEl.textContent = `Taklif kamida ${formatUZS(minReq)} bo‘lishi kerak.`;
+            errEl.classList.add("show");
+          }
+          return;
+        }
+        if (errEl) errEl.classList.remove("show");
+
+        const btn = document.getElementById("modal-bid-submit-btn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Taklif qayd etilmoqda...";
+        }
+
+        const targetId = modalSelectedLotId;
+        setTimeout(() => {
+          recordNewBid(targetId, amount, bidderName, bidderPhone);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "✓ Taklifni tasdiqlash (Demo)";
+          }
+          closeBidModal();
+        }, 260);
+      };
+
+      function recordNewBid(lotId, amount, customName, customPhone) {
+        const lots = getLots();
+        const lot = lots.find((l) => l.id === lotId);
+        if (!lot) return;
+
+        lot.currentBid = amount;
+        lot.bidCount = (lot.bidCount || 0) + 1;
+        setLots(lots);
+
+        const prof = loadJSON(STORAGE_KEYS.profile, {});
+        const bidderLabel = customName || prof.name || "Demo Ishtirokchi";
+
+        const bids = loadJSON(STORAGE_KEYS.bids, []);
+        bids.unshift({
+          id: "bid-" + Date.now(),
+          lotId: lot.id,
+          plateText: `${lot.region} ${lot.number} ${lot.series}`,
+          amount,
+          bidder: bidderLabel,
+          phone: customPhone || prof.phone || "",
+          time: new Date().toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" })
+        });
+        saveJSON(STORAGE_KEYS.bids, bids);
+
+        renderHomeSection();
+        if (document.getElementById("view-catalog")?.classList.contains("active")) renderCatalogLots();
+        if (document.getElementById("view-live")?.classList.contains("active")) renderLiveSection();
+        if (document.getElementById("view-profile")?.classList.contains("active")) renderProfileView();
+
+        showToast(`${lot.region} ${lot.number} ${lot.series} uchun ${formatUZS(amount)} taklif qabul qilindi!`);
+      }
+
+      // FAVORITES
+      window.toggleFavoriteLot = function (lotId) {
+        let favs = loadJSON(STORAGE_KEYS.favorites, []);
+        const exists = favs.includes(lotId);
+        if (exists) {
+          favs = favs.filter((id) => id !== lotId);
+          showToast("Sevimlilardan olib tashlandi.");
+        } else {
+          favs.unshift(lotId);
+          showToast("Sevimli raqamlarga qo‘shildi.");
+        }
+        saveJSON(STORAGE_KEYS.favorites, favs);
+
+        renderHomeSection();
+        if (document.getElementById("view-catalog")?.classList.contains("active")) renderCatalogLots();
+        if (document.getElementById("view-live")?.classList.contains("active")) renderLiveSection();
+        if (document.getElementById("view-profile")?.classList.contains("active")) renderProfileView();
+      };
+
+      // PROFILE VIEW
+      window.switchProfileTab = function (tabName) {
+        activeProfileTab = tabName;
+        document.querySelectorAll(".profile-tab-btn[data-ptab]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-ptab") === tabName);
+        });
+        renderProfileView();
+      };
+
+      window.saveDemoProfile = function (ev) {
+        ev.preventDefault();
+        const name = (document.getElementById("profile-name-input")?.value || "").trim() || "Demo Ishtirokchi";
+        const phone = (document.getElementById("profile-phone-input")?.value || "").trim() || "+998 95 061 10 12";
+        saveJSON(STORAGE_KEYS.profile, { name, phone });
+        const badge = document.getElementById("header-user-badge");
+        if (badge) badge.textContent = name.split(" ")[0];
+        showToast("Profil ma’lumotlari saqlandi.");
+      };
+
+      function renderProfileView() {
+        const prof = loadJSON(STORAGE_KEYS.profile, {});
+        const nameInp = document.getElementById("profile-name-input");
+        const phoneInp = document.getElementById("profile-phone-input");
+        if (nameInp && document.activeElement !== nameInp) nameInp.value = prof.name || "";
+        if (phoneInp && document.activeElement !== phoneInp) phoneInp.value = prof.phone || "";
+
+        const bids = loadJSON(STORAGE_KEYS.bids, []);
+        const lots = getLots();
+        const favs = loadJSON(STORAGE_KEYS.favorites, []);
+        const endedLots = lots.filter((l) => l.status === "ENDED" || l.endTime <= Date.now());
+
+        const cBids = document.getElementById("count-my-bids");
+        const cHist = document.getElementById("count-auction-history");
+        const cFavs = document.getElementById("count-favorites");
+        if (cBids) cBids.textContent = String(bids.length);
+        if (cHist) cHist.textContent = String(endedLots.length);
+        if (cFavs) cFavs.textContent = String(favs.length);
+
+        const box = document.getElementById("profile-tab-content");
+        if (!box) return;
+
+        if (activeProfileTab === "bids") {
+          box.innerHTML = bids.length > 0
+            ? bids.map((b) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+                  <div>
+                    <strong style="font-family:'JetBrains Mono',monospace; font-size:15px;">${b.plateText}</strong>
+                    <div style="font-size:12px; color:var(--muted);">${b.bidder} • ${b.time}</div>
+                  </div>
+                  <div style="font-weight:800; color:var(--navy);">${formatUZS(b.amount)}</div>
+                </div>
+              `).join("")
+            : `<p style="color:var(--muted); margin:0;">Sizda hozircha takliflar yo‘q.</p>`;
+        } else if (activeProfileTab === "history") {
+          box.innerHTML = endedLots.length > 0
+            ? `<div class="plates-grid">${endedLots.map(buildLotCardHTML).join("")}</div>`
+            : `<p style="color:var(--muted); margin:0;">Yakunlangan auksion lotlari yo‘q.</p>`;
+        } else {
+          const favLots = lots.filter((l) => favs.includes(l.id));
+          box.innerHTML = favLots.length > 0
+            ? `<div class="plates-grid">${favLots.map(buildLotCardHTML).join("")}</div>`
+            : `<p style="color:var(--muted); margin:0;">Sevimli raqamlar ro‘yxati bo‘sh.</p>`;
+        }
+      }
+
+      // ADMIN DEMO
+      window.handleAdminAddPlate = function (ev) {
+        ev.preventDefault();
+        const region = document.getElementById("admin-region")?.value || "01";
+        const numRaw = (document.getElementById("admin-number")?.value || "").replace(/\D/g, "").trim();
+        const serRaw = (document.getElementById("admin-series")?.value || "").replace(/[^a-zA-Z]/g, "").toUpperCase().trim();
+        const startPrice = Number(document.getElementById("admin-start-price")?.value || 0);
+        const durationMins = Number(document.getElementById("admin-duration-mins")?.value || 120);
+        const tag = document.getElementById("admin-tag")?.value || "Triple";
+
+        const errNum = document.getElementById("admin-err-num");
+        const errSer = document.getElementById("admin-err-ser");
+        const errPrice = document.getElementById("admin-err-price");
+
+        let ok = true;
+        if (numRaw.length !== 3) {
+          if (errNum) errNum.classList.add("show");
+          ok = false;
+        } else if (errNum) errNum.classList.remove("show");
+
+        if (serRaw.length !== 3) {
+          if (errSer) errSer.classList.add("show");
+          ok = false;
+        } else if (errSer) errSer.classList.remove("show");
+
+        if (isNaN(startPrice) || startPrice < 500000) {
+          if (errPrice) errPrice.classList.add("show");
+          ok = false;
+        } else if (errPrice) errPrice.classList.remove("show");
+
+        if (!ok) return;
+
+        const newLot = {
+          id: "lot-" + Date.now(),
+          region,
+          number: numRaw,
+          series: serRaw,
+          tag,
+          startPrice,
+          currentBid: startPrice,
+          bidCount: 0,
+          endTime: Date.now() + Math.max(1, durationMins) * 60 * 1000,
+          status: "LIVE",
+          featured: false
+        };
+
+        const lots = getLots();
+        lots.unshift(newLot);
+        setLots(lots);
+
+        document.getElementById("admin-add-plate-form")?.reset();
+        renderAdminManager();
+        renderHomeSection();
+        showToast(`Yangi lot qo‘shildi: ${region} ${numRaw} ${serRaw}`);
+      };
+
+      window.closeLotAuctionByAdmin = function (lotId) {
+        const lots = getLots();
+        const lot = lots.find((l) => l.id === lotId);
+        if (!lot) return;
+        lot.status = "ENDED";
+        lot.endTime = Date.now() - 1000;
+        setLots(lots);
+
+        renderAdminManager();
+        renderHomeSection();
+        if (document.getElementById("view-live")?.classList.contains("active")) renderLiveSection();
+        if (document.getElementById("view-catalog")?.classList.contains("active")) renderCatalogLots();
+        showToast(`${lot.region} ${lot.number} ${lot.series} auksioni yopildi.`);
+      };
+
+      function renderAdminManager() {
+        const box = document.getElementById("admin-lots-manager");
+        if (!box) return;
+        const lots = getLots();
+        box.innerHTML = lots.map((l) => {
+          const isLive = l.status === "LIVE" && l.endTime > Date.now();
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px; border:1px solid var(--border); border-radius:12px; margin-bottom:8px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-family:'JetBrains Mono',monospace;">${l.region} ${l.number} ${l.series}</strong>
+                <div style="font-size:12px; color:var(--muted);">Joriy: ${formatUZS(l.currentBid)} • ${isLive ? "Jonli" : "Yakunlangan"}</div>
+              </div>
+              ${isLive
+                ? `<button type="button" onclick="closeLotAuctionByAdmin('${l.id}')" class="btn-outline" style="color:var(--danger); border-color:#FECACA; min-height:36px; padding:6px 11px; font-size:12px;">Auksionni yopish</button>`
+                : `<span class="status-pill status-ended">Yopilgan</span>`
+              }
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.resetDemoPlatformData = function () {
+        Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+        initDefaultState();
+        renderHomeSection();
+        renderCatalogLots();
+        renderLiveSection();
+        renderProfileView();
+        renderAdminManager();
+        showToast("Barcha demo ma’lumotlar boshlang‘ich holatga qaytarildi.");
+      };
+
+      // 1-SECOND LIVE COUNTDOWN ENGINE
+      setInterval(() => {
+        const lots = getLots();
+        let anyExpiredJustNow = false;
+        lots.forEach((l) => {
+          if (l.status === "LIVE" && l.endTime <= Date.now()) {
+            l.status = "ENDED";
+            anyExpiredJustNow = true;
+          }
+        });
+        if (anyExpiredJustNow) {
+          setLots(lots);
+        }
+
+        document.querySelectorAll("[data-countdown-for]").forEach((el) => {
+          const id = el.getAttribute("data-countdown-for");
+          const found = lots.find((x) => x.id === id);
+          if (found) {
+            el.textContent = formatCountdown(found.endTime);
+          }
+        });
+      }, 1000);
+
+      // Backdrop click closes modal
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", function (e) {
+          if (e.target === bd) {
+            bd.classList.remove("open");
+          }
+        });
+      });
+
+      // INIT
+      initDefaultState();
+      const savedProf = loadJSON(STORAGE_KEYS.profile, {});
+      if (savedProf.name) {
+        const b = document.getElementById("header-user-badge");
+        if (b) b.textContent = savedProf.name.split(" ")[0];
+      }
+      renderHomeSection();
+    })();
+  </script>
+</body>
+</html>
